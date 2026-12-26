@@ -4,7 +4,7 @@ Files in this folder: `icon-512.png`, `feature-1024x500.png`, `screenshots/1.png
 
 ## App name
 
-DocStudio: PDF & Word Tools
+DocStudio: PDF, Scan & Sign
 
 ## Short description
 
@@ -37,6 +37,8 @@ PROTECT AND SHARE
 • Find, open and share your saved files
 
 Good to know: complex layouts may look slightly different after converting. Word to PDF keeps the text and simple formatting, not every picture, colour or table style. Older .doc files are not supported.
+
+DocStudio is an independent app. It is not made by or connected with Microsoft or Adobe. Word is a trademark of Microsoft.
 
 ## Store settings
 

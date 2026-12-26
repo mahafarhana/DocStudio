@@ -2,7 +2,7 @@
 
 Last updated: 26 December 2026
 
-DocStudio is an Android app for creating, converting, scanning, editing and signing documents.
+DocStudio is an Android app for creating, converting, scanning, editing and signing documents. It is published on Google Play by the developer named on its store page (GitHub: [mahafarhana](https://github.com/mahafarhana)). This policy covers the DocStudio app.
 
 ## Your documents
 
@@ -23,6 +23,18 @@ DocStudio uses Google ML Kit to read text in scans, and Google Play services to 
 
 - [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure)
 - [Google Privacy Policy](https://policies.google.com/privacy)
+
+## Security
+
+- Settings, drafts and temporary copies are kept in the app's private storage, which other apps cannot normally read.
+- The technical data that Google's components send is encrypted in transit.
+
+## Keeping and deleting data
+
+- The developer does not receive or keep any of your data, so there is nothing for the developer to delete.
+- Settings and the draft stay on your device until you change them or uninstall the app. You can clear the draft in Doc Maker, and temporary files and the file list in Settings.
+- Uninstalling DocStudio deletes everything stored inside the app. You can delete saved documents in My Files or any file manager.
+- Google keeps and deletes the technical data it collects under its own privacy policy, linked above.
 
 ## What DocStudio does not do
 
