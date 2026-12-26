@@ -8,6 +8,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.docstudio.app.engine.DocxReader
 import com.docstudio.app.engine.LayoutPage
+import com.docstudio.app.engine.OcrLine
 import com.docstudio.app.engine.PdfLayoutReader
 import com.docstudio.app.engine.PdfToWord
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -148,11 +149,44 @@ class PdfToWordTest {
         assertFalse(PdfToWord.convert(onePage { box(40f, 40f, 50f, 50f, Color.RED) }, ByteArrayOutputStream(), true, null) { _, _ -> })
     }
 
+    private fun bengali() = tmp.newFile().apply { writeBytes(this@PdfToWordTest.javaClass.getResource("/bengali.pdf")!!.readBytes()) }
+    @Test fun androidMadeBengaliPdfKeepsEveryLetter() {
+        val page = read(bengali())
+        assertEquals(
+            listOf("সোনালী সেবা ফরম", "আবেদনকারীর তথ্য", "• পিতার নাম সংশোধন", "বাংলাদেশ ২০২৬", "Plain English line", "1"),
+            page.rows.map { it.text.replace(Regex("\\s+"), " ") })
+        assertTrue("no letters left as pictures", page.pictures.isEmpty())
+    }
+    @Test fun androidMadePdfKeepsFontSizes() = assertEquals(listOf(22f, 17f, 11f, 11f, 11f, 9f), read(bengali()).rows.map { it.size })
+    @Test fun scanLeavesOnlyTheLogoAsPicture() {
+        // The box cuts the first letter in half and shaves the rest, as Android's recogniser does.
+        val scan = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(scan).apply {
+            drawColor(Color.WHITE)
+            drawCircle(150f, 150f, 60f, android.graphics.Paint().apply { color = Color.RED })
+            for (i in 0..9) drawRect(300f + i * 40, 120f, 325f + i * 40, 180f, android.graphics.Paint())
+        }
+        val file = tmp.newFile()
+        PDDocument().use { doc ->
+            val page = PDPage(PDRectangle(600f, 800f)).also(doc::addPage)
+            PDPageContentStream(doc, page).use { it.drawImage(LosslessFactory.createFromImage(doc, scan), 0f, 0f, 600f, 800f) }
+            doc.save(file)
+        }
+        val result = PDDocument.load(file).use { doc ->
+            runBlocking {
+                PdfLayoutReader(doc, null, null).readScan(scan, 600f, 800f) { listOf(OcrLine("TEXT", android.graphics.Rect(314, 125, 683, 175))) }
+            }
+        }
+        assertEquals("TEXT", result.rows.single().text); assertEquals(1, result.pictures.size)
+        assertEquals("starts at the whole first letter", 150f, result.rows.single().segments.single().left, 1f)
+    }
+
     /** Writes a sample PDF and its conversions for comparing by eye in Word: -DkeepSamples=folder. */
     @Test fun writeSamples() {
         val dir = File(System.getProperty("keepSamples") ?: return)
         val file = pdf(SAMPLE, { text(40f, 66f, "Second page", 18f); text(40f, 100f, "Back to normal text.") })
         file.copyTo(File(dir, "sample.pdf"), overwrite = true)
+        bengali().let { it.copyTo(File(dir, "bengali.pdf"), overwrite = true); File(dir, "bengali.docx").writeBytes(convert(it)) }
         File(dir, "pages.docx").writeBytes(convert(file)); File(dir, "flow.docx").writeBytes(convert(file, false))
     }
 

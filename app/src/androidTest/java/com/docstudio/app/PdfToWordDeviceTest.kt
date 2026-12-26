@@ -88,11 +88,15 @@ class PdfToWordDeviceTest {
         val png = File(dir, "scan.png").apply { outputStream().use { scan.compress(Bitmap.CompressFormat.PNG, 100, it) } }
         val file = File(dir, "scan.pdf")
         PdfBuilder.imagesToPdf(context, listOf(Uri.fromFile(png)), PageSize.A4, 0f, 2400, file) { _, _ -> }
+        convert(file, "scan")
         val page = read(file, ocr = true)
         assertTrue(page.rows.toString(), page.rows.any { "INVOICE" in it.text })
-        assertEquals("only the logo is left as a picture", 1, page.pictures.size)
+        val boxes = page.pictures.map { "${it.x},${it.y} ${it.width}x${it.height}" }
+        assertEquals("only the logo is left as a picture: $boxes, text ${page.rows}", 1, boxes.size)
         assertTrue(page.pictures.single().width < 100)
-        convert(file, "scan")
+        // Drawn at 64 px and 44 px on a page of 1240 px, which is 595 pt wide.
+        assertEquals(30.7f, page.rows[0].size, 3f)
+        assertEquals(21.1f, page.rows[1].size, 2f)
     }
 
     @Test
@@ -100,7 +104,7 @@ class PdfToWordDeviceTest {
         val file = File(dir, "bengali.pdf")
         PdfBuilder.blocksToPdf(DocMarkup.parse("সোনালী সেবা ফরম", "# আবেদনকারীর তথ্য\n- পিতার নাম সংশোধন\nবাংলাদেশ ২০২৬\nPlain English line"), PageSize.A4, file)
         val text = read(file, ocr = false).rows.joinToString("\n") { it.text }
-        for (part in listOf("আবেদনকারীর", "পিতার নাম সংশোধন", "বাংলাদেশ ২০২৬", "Plain English line")) assertTrue("$part in $text", part in text)
+        for (part in listOf("সোনালী সেবা ফরম", "আবেদনকারীর তথ্য", "পিতার নাম সংশোধন", "বাংলাদেশ ২০২৬", "Plain English line")) assertTrue("$part in $text", part in text)
         convert(file, "bengali")
     }
 }

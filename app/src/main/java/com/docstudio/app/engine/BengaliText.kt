@@ -25,6 +25,8 @@ object BengaliText {
 
     private fun isConsonant(c: Char) = c in 'ক'..'হ' || c in 'ড়'..'য়' || c == 'ৎ'
 
+    fun isConsonant(text: String?) = text != null && text.isNotEmpty() && isConsonant(text[0])
+
     /**
      * Returns [text] in logical order. Each word is judged by its own spelling, so a page mixing both
      * orders keeps its correct words; words that could be either follow the rest of the page.

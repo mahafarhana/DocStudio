@@ -71,6 +71,9 @@ class PdfLayoutReader(
         val text: String, val left: Float, val right: Float, val baseline: Float, val style: TextStyle, val hidden: Boolean
     )
 
+    /** One shape in one font of the file. */
+    private data class GlyphKey(val font: COSBase, val code: Int)
+
     private val renderer = GraphicsRenderer(document, skipMissingFonts = pdfium != null)
 
     suspend fun read(index: Int): LayoutPage {
@@ -80,16 +83,17 @@ class PdfLayoutReader(
         val width = if (sideways) box.height else box.width
         val height = if (sideways) box.width else box.height
 
-        val collector = WordCollector(((page.rotation % 360) + 360) % 360)
-        collector.startPage = index + 1
-        collector.endPage = index + 1
-        collector.getText(document)
+        var collector = collect(index, page.rotation, emptyMap())
+        // Some Bengali letter shapes carry no text in the file; read again once they are worked out.
+        val letters = collector.inferLetters()
+        if (letters.isNotEmpty()) collector = collect(index, page.rotation, letters)
+        renderer.letters = letters
         val words = collector.result()
 
         if (words.isEmpty() && ocr != null) {
             pdfium?.takeIf { index < it.pageCount }?.render(index, OCR_SCALE, OCR_MAX_DIM)?.let { bitmap ->
                 try {
-                    return readScan(bitmap, width, height)
+                    return readScan(bitmap, width, height, ocr)
                 } finally {
                     bitmap.recycle()
                 }
@@ -102,23 +106,64 @@ class PdfLayoutReader(
         return fitToWord(LayoutPage(width, height, toRows(words), pictures))
     }
 
-    private suspend fun readScan(bitmap: Bitmap, width: Float, height: Float): LayoutPage {
+    /** Widens a recognised [box] whose edge runs through a letter until that whole letter is inside. */
+    private fun includeCutLetters(bitmap: Bitmap, box: Rect): Rect {
+        val r = Rect(box)
+        if (!r.intersect(0, 0, bitmap.width, bitmap.height)) return box
+        val limit = (r.height() * 0.6f).toInt()
+        val column = IntArray(r.height())
+        val row = IntArray(r.width())
+        fun inkAt(x: Int): Boolean {
+            if (x !in 0 until bitmap.width) return false
+            bitmap.getPixels(column, 0, 1, x, r.top, 1, column.size)
+            return column.any { isInk(it, SCAN_INK) }
+        }
+        fun inkOn(y: Int): Boolean {
+            if (y !in 0 until bitmap.height) return false
+            bitmap.getPixels(row, 0, row.size, r.left, y, row.size, 1)
+            return row.any { isInk(it, SCAN_INK) }
+        }
+        // Ink that goes on past the limit is a drawing or a rule, not a letter, and is left alone.
+        fun reach(hasInk: (Int) -> Boolean): Int = (0..limit).firstOrNull { !hasInk(it) } ?: 0
+        val top = reach { inkOn(r.top - it) }
+        val bottom = reach { inkOn(r.bottom - 1 + it) }
+        val left = reach { inkAt(r.left - it) }
+        val right = reach { inkAt(r.right - 1 + it) }
+        return Rect(r.left - left, r.top - top, r.right + right, r.bottom + bottom)
+    }
+
+    private fun collect(index: Int, rotation: Int, letters: Map<GlyphKey, String>) =
+        WordCollector(((rotation % 360) + 360) % 360, letters).apply {
+            startPage = index + 1
+            endPage = index + 1
+            getText(document)
+        }
+
+    internal suspend fun readScan(
+        bitmap: Bitmap, width: Float, height: Float, recognise: suspend (Bitmap) -> List<OcrLine>
+    ): LayoutPage {
         val scale = bitmap.width / width
         val paint = Paint().apply { textSize = 100f }
-        val words = ocr!!.invoke(bitmap).filter { it.text.isNotBlank() && !it.box.isEmpty }.map { line ->
-            val boxWidth = line.box.width() / scale
+        val words = recognise(bitmap).filter { it.text.isNotBlank() && !it.box.isEmpty }.map { line ->
+            val box = includeCutLetters(bitmap, line.box)
+            val boxWidth = box.width() / scale
             val boxHeight = line.box.height() / scale
             val measured = paint.measureText(line.text).coerceAtLeast(1f)
-            val size = min(boxHeight * 0.9f, boxWidth / measured * 100f).coerceIn(5f, 96f)
+            // The width is what must match; the height only guards against misread lines.
+            val size = (boxWidth / measured * 100f).coerceIn(boxHeight * 0.7f, boxHeight * 1.6f).coerceIn(5f, 96f)
             Word(
-                line.text.replace('\n', ' '), line.box.left / scale, line.box.right / scale,
+                line.text.replace('\n', ' '), box.left / scale, box.right / scale,
                 line.box.bottom / scale - boxHeight * 0.2f,
                 TextStyle("Arial", (size * 2).roundToInt() / 2f, bold = false, italic = false, color = 0), hidden = true
-            ) to line.box
+            ) to box
         }
         val layer = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         try {
-            words.forEach { (_, box) -> erase(layer, box) }
+            // Recognised boxes hug the letters, so clear a little more to leave no edges behind.
+            words.forEach { (_, box) ->
+                val pad = max(4, (box.height() * 0.15f).roundToInt())
+                erase(layer, Rect(box.left - pad, box.top - pad, box.right + pad, box.bottom + pad))
+            }
             return fitToWord(
                 LayoutPage(width, height, toRows(words.map { it.first }), cutPictures(layer, scale, SCAN_INK))
             )
@@ -310,7 +355,10 @@ class PdfLayoutReader(
     }
 
     /** Collects positioned words, and notes whether the page draws anything that isn't text. */
-    private class WordCollector(private val pageRotation: Int) : PDFTextStripper() {
+    private class WordCollector(private val pageRotation: Int, private val letters: Map<GlyphKey, String>) : PDFTextStripper() {
+        private class Glyph(val key: GlyphKey, val text: String?, val x: Float, val y: Float, val width: Float, val size: Float)
+
+        private val glyphs = ArrayList<Glyph>()
         private class Look(val color: Int, val hidden: Boolean)
 
         private val looks = IdentityHashMap<TextPosition, Look>()
@@ -336,13 +384,49 @@ class PdfLayoutReader(
             return words.mapIndexed { i, w -> Word(fixed[i], w.left, w.right, w.baseline, w.style, w.hidden) }
         }
 
+        /**
+         * Letters for shapes the file leaves unnamed, judged by where they stand: before a consonant at
+         * the start of a word it is the vowel sign ে, a narrow one right after a consonant is ্য. A shape
+         * that doesn't always stand in the same place stays a picture.
+         */
+        fun inferLetters(): Map<GlyphKey, String> {
+            fun touches(a: Glyph?, b: Glyph?) = a != null && b != null && abs(a.y - b.y) < 1 &&
+                b.x - (a.x + a.width) in -a.size * 0.5f..a.size * 0.15f && a.text?.isBlank() != true && b.text?.isBlank() != true
+            val guesses = HashMap<GlyphKey, String?>()
+            glyphs.forEachIndexed { i, glyph ->
+                if (glyph.text != null) return@forEachIndexed
+                val before = glyphs.getOrNull(i - 1).takeIf { touches(it, glyph) }
+                val after = glyphs.getOrNull(i + 1).takeIf { touches(glyph, it) }
+                val guess = when {
+                    before == null && after != null && BengaliText.isConsonant(after.text) -> "ে"
+                    before != null && BengaliText.isConsonant(before.text) &&
+                        glyph.width in glyph.size * 0.15f..glyph.size * 0.4f -> "্য"
+                    else -> null
+                }
+                guesses[glyph.key] = if (glyph.key in guesses && guesses[glyph.key] != guess) null else guess
+            }
+            return guesses.mapNotNull { (key, guess) -> guess?.let { key to it } }.toMap()
+        }
+
         override fun processOperator(operator: Operator, operands: MutableList<COSBase>?) {
             if (operator.name in DRAWING) hasGraphics = true
             super.processOperator(operator, operands)
         }
 
-        override fun processTextPosition(text: TextPosition) {
-            if (isPicture(text.font, text.characterCodes?.firstOrNull() ?: 0, text.textMatrix, pageRotation)) {
+        override fun processTextPosition(position: TextPosition) {
+            val key = GlyphKey(position.font.cosObject, position.characterCodes?.firstOrNull() ?: 0)
+            val named = position.unicode?.takeIf { it.any { c -> c.code != 0 } }
+            if (letters.isEmpty()) {
+                glyphs += Glyph(key, named, position.xDirAdj, position.yDirAdj, position.widthDirAdj, abs(position.yScale))
+            }
+            val letter = letters[key]
+            val text = if (letter == null) position else with(position) {
+                TextPosition(
+                    rotation, pageWidth, pageHeight, textMatrix, endX, endY, height, individualWidths[0], widthOfSpace,
+                    letter, characterCodes, font, fontSize, fontSizeInPt.toInt()
+                )
+            }
+            if (letter == null && isPicture(text.font, text.characterCodes?.firstOrNull() ?: 0, text.textMatrix, pageRotation)) {
                 hasGraphics = true
                 if (isMissingFontIcon(text.font, text.textMatrix, pageRotation)) {
                     val size = abs(text.yScale)
@@ -374,7 +458,8 @@ class PdfLayoutReader(
             val name = runCatching { font.name }.getOrNull().orEmpty()
             val descriptor = runCatching { font.fontDescriptor }.getOrNull()
             val lower = name.lowercase()
-            val size = abs(position.yScale).takeIf { it > 0.5f && font !is PDType3Font } ?: position.heightDir.coerceAtLeast(4f)
+            // Bitmap-style fonts may hide their size in the font itself; then the glyph height has to do.
+            val size = abs(position.yScale).takeIf { it >= 3f } ?: (position.heightDir * 2).coerceAtLeast(4f)
             return TextStyle(
                 FontNames.toWord(name), (size * 2).roundToInt() / 2f,
                 bold = BOLD.containsMatchIn(lower) || (descriptor?.fontWeight ?: 0f) >= 600f,
@@ -386,10 +471,16 @@ class PdfLayoutReader(
 
     /** Draws a page without the text that [WordCollector] picks up. */
     private class GraphicsRenderer(document: PDDocument, private val skipMissingFonts: Boolean) : PDFRenderer(document) {
-        override fun createPageDrawer(parameters: PageDrawerParameters): PageDrawer = GraphicsDrawer(parameters, skipMissingFonts)
+        var letters: Map<GlyphKey, String> = emptyMap()
+
+        override fun createPageDrawer(parameters: PageDrawerParameters): PageDrawer = GraphicsDrawer(parameters, skipMissingFonts, letters)
     }
 
-    private class GraphicsDrawer(parameters: PageDrawerParameters, private val skipMissingFonts: Boolean) : PageDrawer(parameters) {
+    private class GraphicsDrawer(
+        parameters: PageDrawerParameters,
+        private val skipMissingFonts: Boolean,
+        private val letters: Map<GlyphKey, String>
+    ) : PageDrawer(parameters) {
         private val rotation = ((parameters.page.rotation % 360) + 360) % 360
         private var inAnnotation = false
 
@@ -405,12 +496,15 @@ class PdfLayoutReader(
 
         override fun showFontGlyph(matrix: Matrix, font: PDFont, code: Int, displacement: Vector) {
             if (!inAnnotation && skipMissingFonts && isMissingFontIcon(font, matrix, rotation)) return
-            if (inAnnotation || isPicture(font, code, matrix, rotation)) super.showFontGlyph(matrix, font, code, displacement)
+            if (inAnnotation || isDrawn(font, code, matrix)) super.showFontGlyph(matrix, font, code, displacement)
         }
 
         override fun showType3Glyph(matrix: Matrix, font: PDType3Font, code: Int, displacement: Vector) {
-            if (inAnnotation || isPicture(font, code, matrix, rotation)) super.showType3Glyph(matrix, font, code, displacement)
+            if (inAnnotation || isDrawn(font, code, matrix)) super.showType3Glyph(matrix, font, code, displacement)
         }
+
+        private fun isDrawn(font: PDFont, code: Int, matrix: Matrix) =
+            GlyphKey(font.cosObject, code) !in letters && isPicture(font, code, matrix, rotation)
     }
 
     private companion object {
