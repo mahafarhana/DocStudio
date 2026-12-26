@@ -63,6 +63,7 @@ android {
                 it.maxHeapSize = "1536m"
                 // Robolectric cannot load its native graphics from a path containing spaces, which the
                 // default ~/.m2 has when the user name does. Its SDK jars are kept here instead.
+                System.getProperty("keepSamples")?.let { dir -> it.systemProperty("keepSamples", dir) }
                 it.systemProperty("maven.repo.local", rootProject.file(".gradle/robolectric").path)
             }
         }

@@ -15,6 +15,11 @@ object OcrEngine {
     suspend fun fromBitmap(bitmap: Bitmap): String =
         recognizer.process(InputImage.fromBitmap(bitmap, 0)).await().text
 
+    /** Recognised lines with their position in [bitmap]. */
+    suspend fun linesFromBitmap(bitmap: Bitmap): List<OcrLine> =
+        recognizer.process(InputImage.fromBitmap(bitmap, 0)).await().textBlocks.flatMap { it.lines }
+            .mapNotNull { line -> line.boundingBox?.let { OcrLine(line.text, it) } }
+
     suspend fun fromUri(context: Context, uri: Uri): String =
         recognizer.process(InputImage.fromFilePath(context, uri)).await().text
 }

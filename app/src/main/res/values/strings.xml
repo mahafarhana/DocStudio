@@ -123,7 +123,7 @@
     <string name="convert_pdf_to_doc_desc">Turn any PDF into an editable Word document</string>
     <string name="convert_doc_to_pdf_title">Word to PDF</string>
     <string name="convert_doc_to_pdf_desc">Create a clean, shareable PDF from a document</string>
-    <string name="convert_pdf_to_doc_note">Text, headings and paragraph order are extracted page by page. Scanned pages are read with on-device OCR. Images and complex layouts are not copied into the Word file.</string>
+    <string name="convert_pdf_to_doc_note">Text stays editable. Scanned pages are read with on-device OCR. Icons, pictures, colours and positions are kept so the result looks like the PDF.</string>
     <string name="convert_doc_to_pdf_note">Supports .docx and .txt files. For older .doc files, open them in Word or Google Docs and save as .docx first.</string>
     <string name="convert_no_file">No file selected</string>
     <string name="convert_tap_to_choose">Tap to choose a file</string>
@@ -237,7 +237,6 @@
     <string name="progress_rendering_pages">Rendering pages…</string>
     <string name="progress_converting">Converting…</string>
     <string name="progress_reading_pages">Reading pages…</string>
-    <string name="progress_writing_docx">Writing Word document…</string>
     <string name="progress_reading_text">Reading text…</string>
     <string name="progress_preparing">Preparing files…</string>
     <string name="progress_opening">Opening…</string>

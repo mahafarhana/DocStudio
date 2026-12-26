@@ -2,6 +2,7 @@ package com.docstudio.app.ui.tools
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,10 +17,11 @@ import com.docstudio.app.databinding.ActivityConvertBinding
 import com.docstudio.app.engine.DocBlock
 import com.docstudio.app.engine.DocMarkup
 import com.docstudio.app.engine.DocxReader
-import com.docstudio.app.engine.DocxWriter
+import com.docstudio.app.engine.OcrEngine
+import com.docstudio.app.engine.OcrLine
 import com.docstudio.app.engine.PageSize
 import com.docstudio.app.engine.PdfBuilder
-import com.docstudio.app.engine.PdfTextExtractor
+import com.docstudio.app.engine.PdfToWord
 import com.docstudio.app.storage.FileUtils
 import com.docstudio.app.storage.OutputFile
 import com.docstudio.app.ui.base.BaseToolActivity
@@ -136,18 +138,24 @@ class ConvertActivity : BaseToolActivity() {
         work.run(getString(R.string.progress_converting), base) { progress ->
             val source = FileUtils.copyToWork(context, selected.uri, "pdf")
             try {
-                val pages = PdfTextExtractor.extractPages(source, useOcr) { current, total ->
-                    progress.update(current, total, context.getString(R.string.progress_reading_pages))
+                val out = FileUtils.workFile(context, "docx")
+                val ocr: (suspend (Bitmap) -> List<OcrLine>)? = if (useOcr) OcrEngine::linesFromBitmap else null
+                val foundText = try {
+                    out.outputStream().use {
+                        PdfToWord.convert(source, it, pageBreaks, ocr) { current, total ->
+                            progress.update(current, total, context.getString(R.string.progress_reading_pages))
+                        }
+                    }
+                } catch (e: Throwable) {
+                    out.delete()
+                    throw e
                 }
-                if (pages.all { it.isBlank() }) {
+                if (!foundText) {
+                    out.delete()
                     throw IOException(
                         context.getString(if (useOcr) R.string.error_no_text_found else R.string.error_no_text_try_ocr)
                     )
                 }
-                progress.update(0, 0, context.getString(R.string.progress_writing_docx))
-                val blocks = PdfTextExtractor.toBlocks(pages, pageBreaks)
-                val out = FileUtils.workFile(context, "docx")
-                out.outputStream().use { DocxWriter.write(blocks, it) }
                 listOf(OutputFile(out, "$base.docx", Mime.DOCX))
             } finally {
                 source.delete()

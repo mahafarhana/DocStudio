@@ -9,7 +9,7 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 | 1 | PDF maker | `ui/tools/PdfMakerActivity` + `engine/PdfBuilder.imagesToPdf` — gallery / files / camera, drag-to-reorder, A4 · Letter · Fit, quality, margins |
 | 2 | Doc maker | `ui/tools/DocMakerActivity` + `engine/DocxWriter` — headings, bullets, bold, page breaks → **.docx / .pdf / .txt**, open existing .docx, draft autosave |
 | 3 | Image maker | `ui/tools/ImageMakerActivity` — PDF pages → JPG/PNG (3 resolutions) and Text → designed image (3 sizes, 5 styles, live preview) |
-| 4 | PDF to doc | `ui/tools/ConvertActivity` (PDF_TO_DOC) + `engine/PdfTextExtractor` — PDFBox text extraction, ML Kit OCR fallback for scanned pages |
+| 4 | PDF to doc | `ui/tools/ConvertActivity` (PDF_TO_DOC) + `engine/PdfToWord` — text, icons, pictures and positions kept, ML Kit OCR for scanned pages |
 | 5 | Doc to PDF | `ui/tools/ConvertActivity` (DOC_TO_PDF) + `engine/DocxReader` + `PdfBuilder.blocksToPdf` — .docx / .txt, paginated, page numbers |
 | 6 | Image scanner | `ui/tools/ScannerActivity` (IMAGE) — ML Kit Document Scanner → JPG pages + **Extract text (OCR)** → copy or save as Word |
 | 7 | Full PDF scanner | `ui/tools/ScannerActivity` (PDF) — multi-page scan with auto-edge detection, crop, rotate, filters → PDF |
@@ -93,7 +93,7 @@ Every tool produces files into `cache/work`, then hands them to the shared save 
 
 ## Known limits (honest notes)
 
-- **PDF → Word** extracts text and paragraph order. Images, tables and exact positioning are not reproduced — no on-device library does this reliably.
+- **PDF → Word** keeps text, icons, pictures and positions, but tables become aligned text over their drawn lines rather than Word tables, and fonts missing on the reader's device are substituted.
 - **Legacy `.doc`** (Word 97–2003 binary) is not supported for Doc → PDF; the app detects it and tells the user to re-save as `.docx`.
 - **Password-protected PDFs** cannot be opened.
 - **OCR** uses ML Kit's Latin-script model; other scripts (e.g. Bengali, Arabic) are not recognised.

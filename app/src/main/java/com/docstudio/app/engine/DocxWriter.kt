@@ -86,7 +86,7 @@ object DocxWriter {
         return sb.toString()
     }
 
-    private fun escape(value: String): String {
+    internal fun escape(value: String): String {
         val sb = StringBuilder(value.length + 16)
         value.forEach { c ->
             when {
