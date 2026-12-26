@@ -15,10 +15,10 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.paperzo.app"
+        applicationId = "com.mahafarhana.paperzo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
+        versionCode = 6
         versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

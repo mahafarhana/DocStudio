@@ -46,7 +46,7 @@ import java.io.File
 /**
  * Opens every screen inside the app's own process (no taps are sent to the device), drives the main
  * flows through their real buttons and chips, checks the layout clears the system bars, and saves a
- * screenshot of each step to Android/data/com.paperzo.app/files/smoke.
+ * screenshot of each step to Android/data/com.mahafarhana.paperzo/files/smoke.
  */
 @RunWith(AndroidJUnit4::class)
 class UiSmokeTest {

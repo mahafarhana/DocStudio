@@ -1,6 +1,6 @@
 # Paperzo — PDF Scanner, Converter & Document Toolkit for Android
 
-Package id: `com.paperzo.app`. The repository keeps the project's first name, DocStudio.
+Package id on Google Play: `com.mahafarhana.paperzo` (the code uses `com.paperzo.app`). The repository keeps the project's first name, DocStudio.
 
 Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / targetSdk 36
 

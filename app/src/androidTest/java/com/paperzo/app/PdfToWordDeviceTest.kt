@@ -32,7 +32,7 @@ import java.io.File
 
 /**
  * PDF → Word with the real Android renderer and OCR. The converted files are left in
- * Android/data/com.paperzo.app/files/word so they can be opened in Word and compared.
+ * Android/data/com.mahafarhana.paperzo/files/word so they can be opened in Word and compared.
  */
 @RunWith(AndroidJUnit4::class)
 class PdfToWordDeviceTest {
