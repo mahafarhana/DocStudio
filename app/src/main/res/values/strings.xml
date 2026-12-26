@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocStudio</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_files">My Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Good morning 👋</string>
+    <string name="greeting_afternoon">Good afternoon 👋</string>
+    <string name="greeting_evening">Good evening 👋</string>
+    <string name="home_subtitle">Create, convert and scan documents</string>
+    <string name="home_scan_title">Scan a document</string>
+    <string name="home_scan_subtitle">Auto-crop, enhance and save as PDF</string>
+    <string name="start_scan">Start scan</string>
+    <string name="section_tools">Tools</string>
+    <string name="section_recent">Recent files</string>
+    <string name="see_all">See all</string>
+    <string name="recent_empty">Files you create will appear here</string>
+
+    <!-- Tools -->
+    <string name="tool_pdf_maker">PDF Maker</string>
+    <string name="tool_pdf_maker_sub">Turn photos into a PDF</string>
+    <string name="tool_doc_maker">Doc Maker</string>
+    <string name="tool_doc_maker_sub">Write Word, PDF or text docs</string>
+    <string name="tool_image_maker">Image Maker</string>
+    <string name="tool_image_maker_sub">PDF pages or text to images</string>
+    <string name="tool_pdf_to_doc">PDF to Word</string>
+    <string name="tool_pdf_to_doc_sub">Editable .docx with OCR</string>
+    <string name="tool_doc_to_pdf">Word to PDF</string>
+    <string name="tool_doc_to_pdf_sub">.docx or .txt to PDF</string>
+    <string name="tool_image_scanner">Image Scanner</string>
+    <string name="tool_image_scanner_sub">Scan to JPG and extract text</string>
+    <string name="tool_pdf_scanner">PDF Scanner</string>
+    <string name="tool_pdf_scanner_sub">Multi-page scan to PDF</string>
+
+    <!-- PDF Maker -->
+    <string name="pdf_maker_empty_title">No pages yet</string>
+    <string name="pdf_maker_empty_message">Add photos from your gallery, files or camera. Long-press and drag to reorder.</string>
+    <string name="add_images">Add images</string>
+    <string name="add_from_gallery">From gallery</string>
+    <string name="add_from_files">From files</string>
+    <string name="add_from_scan">Scan document (auto-crop)</string>
+    <string name="label_scan_mode">Scan mode</string>
+    <string name="filter_original">Original</string>
+    <string name="filter_magic">Magic color</string>
+    <string name="filter_grayscale">Grayscale</string>
+    <string name="filter_bw">B&amp;W document</string>
+    <string name="filter_lighten">Lighten</string>
+    <string name="progress_applying_filter">Applying scan mode…</string>
+    <string name="scan_fallback_title">Scan without auto-crop</string>
+    <string name="scan_fallback_message">Google\'s document scanner isn\'t available on this device, so pages can\'t be cropped automatically. You can still take a photo or choose images — scan modes like Magic color and B&amp;W will clean them up.</string>
+    <string name="scan_take_photo">Take photo</string>
+    <string name="scan_choose_images">Choose images</string>
+    <string name="scan_empty_message_fallback">Take a photo or choose images, then pick a scan mode to clean them up.</string>
+    <string name="error_no_camera_app">No camera app was found on this device.</string>
+    <string name="create_pdf">Create PDF</string>
+    <string name="label_page_size">Page size</string>
+    <string name="label_quality">Quality</string>
+    <string name="page_a4">A4</string>
+    <string name="page_letter">Letter</string>
+    <string name="page_fit">Fit to image</string>
+    <string name="quality_high">High</string>
+    <string name="quality_balanced">Balanced</string>
+    <string name="quality_small">Small file</string>
+    <string name="pdf_margins">Add page margins</string>
+    <string name="page_thumbnail">Page preview</string>
+    <string name="action_remove_page">Remove page</string>
+
+    <!-- Doc Maker -->
+    <string name="doc_title_hint">Document title</string>
+    <string name="doc_body_hint">Start writing…</string>
+    <string name="format_h1">H1</string>
+    <string name="format_h2">H2</string>
+    <string name="format_bullet">• List</string>
+    <string name="format_bold">Bold</string>
+    <string name="format_page_break">Page break</string>
+    <string name="label_output_format">Output format</string>
+    <string name="output_docx">Word (.docx)</string>
+    <string name="output_pdf">PDF</string>
+    <string name="output_txt">Text (.txt)</string>
+    <string name="doc_markup_tip">Tip: start a line with # for a heading, ## for a sub-heading, - for a bullet. Wrap a line in **two stars** for bold, and use --- on its own line for a page break. Your draft is saved automatically.</string>
+    <string name="doc_stats">%1$s · %2$s</string>
+    <string name="create_document">Create</string>
+    <string name="action_open_document">Open .docx or .txt</string>
+    <string name="doc_clear_title">Clear document?</string>
+    <string name="doc_clear_message">This removes the title and text from the editor.</string>
+
+    <!-- Image Maker -->
+    <string name="image_mode_pdf">PDF → Images</string>
+    <string name="image_mode_text">Text → Image</string>
+    <string name="image_no_pdf">No PDF selected</string>
+    <string name="image_tap_choose_pdf">Tap to choose a PDF</string>
+    <string name="label_image_format">Image format</string>
+    <string name="label_resolution">Resolution</string>
+    <string name="res_standard">Standard</string>
+    <string name="res_high">High</string>
+    <string name="res_ultra">Ultra</string>
+    <string name="image_convert">Convert to images</string>
+    <string name="image_preview">Image preview</string>
+    <string name="image_text_hint">Your text</string>
+    <string name="image_text_placeholder">Your words, beautifully designed</string>
+    <string name="label_size">Size</string>
+    <string name="label_style">Style</string>
+    <string name="label_alignment">Alignment</string>
+    <string name="label_text_size">Text size</string>
+    <string name="size_square">Square 1:1</string>
+    <string name="size_story">Story 9:16</string>
+    <string name="size_wide">Wide 16:9</string>
+    <string name="palette_sunset">Sunset</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_forest">Forest</string>
+    <string name="palette_midnight">Midnight</string>
+    <string name="palette_paper">Paper</string>
+    <string name="align_center">Center</string>
+    <string name="align_left">Left</string>
+    <string name="image_create">Create image</string>
+
+    <!-- Convert -->
+    <string name="convert_pdf_to_doc_title">PDF to Word</string>
+    <string name="convert_pdf_to_doc_desc">Turn any PDF into an editable Word document</string>
+    <string name="convert_doc_to_pdf_title">Word to PDF</string>
+    <string name="convert_doc_to_pdf_desc">Create a clean, shareable PDF from a document</string>
+    <string name="convert_pdf_to_doc_note">Text, headings and paragraph order are extracted page by page. Scanned pages are read with on-device OCR. Images and complex layouts are not copied into the Word file.</string>
+    <string name="convert_doc_to_pdf_note">Supports .docx and .txt files. For older .doc files, open them in Word or Google Docs and save as .docx first.</string>
+    <string name="convert_no_file">No file selected</string>
+    <string name="convert_tap_to_choose">Tap to choose a file</string>
+    <string name="convert_file_info">%1$s · Tap to change</string>
+    <string name="convert_option_ocr">Read scanned pages with OCR</string>
+    <string name="convert_option_page_breaks">Keep page breaks</string>
+    <string name="action_convert">Convert</string>
+
+    <!-- Scanner -->
+    <string name="scan_empty_title">No pages scanned yet</string>
+    <string name="scan_empty_message_pdf">Use the camera or import a photo — page edges are found and straightened automatically. Then pick a scan mode: Original, Magic color, Grayscale, B&amp;W or Lighten.</string>
+    <string name="scan_empty_message_image">Use the camera or import a photo — page edges are found and straightened automatically. Pick a scan mode, then save the images or pull out the text.</string>
+    <string name="scan_rescan">Rescan</string>
+    <string name="scan_extract_text">Extract text</string>
+    <string name="scan_save_pdf">Save PDF</string>
+    <string name="scan_save_images">Save images</string>
+    <string name="ocr_result_title">Extracted text</string>
+    <string name="ocr_page_header">— Page %d —</string>
+    <string name="ocr_no_text">No text was found in the scanned pages</string>
+    <string name="ocr_save_docx">Save as Word</string>
+    <string name="copied">Copied to clipboard</string>
+
+    <!-- Files -->
+    <string name="files_title">My Files</string>
+    <string name="files_search_hint">Search files</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pdf">PDF</string>
+    <string name="filter_docs">Documents</string>
+    <string name="filter_images">Images</string>
+    <string name="files_empty_title">Nothing here yet</string>
+    <string name="files_empty_message">Create, convert or scan something and it will show up here.</string>
+    <string name="files_no_match_title">No matching files</string>
+    <string name="files_no_match_message">Try a different search or filter.</string>
+    <string name="file_meta">%1$s · %2$s · %3$s</string>
+    <string name="kind_pdf">PDF</string>
+    <string name="kind_doc">Document</string>
+    <string name="kind_image">Image</string>
+    <string name="kind_file">File</string>
+    <string name="file_missing_title">File not found</string>
+    <string name="file_missing_message">“%1$s” was moved or deleted outside DocStudio.</string>
+    <string name="delete_title">Delete file?</string>
+    <string name="delete_message">“%1$s” will be permanently deleted from your device.</string>
+    <string name="file_deleted">File deleted</string>
+
+    <!-- Save sheet -->
+    <string name="save_title">Save file</string>
+    <string name="save_summary_single">1 %1$s file ready</string>
+    <string name="save_summary_multi">%1$d %2$s files ready</string>
+    <string name="save_file_name">File name</string>
+    <string name="save_to">Save to</string>
+    <string name="save_dest_device">Device storage · %1$s</string>
+    <string name="save_dest_custom_file">Choose location…</string>
+    <string name="save_dest_custom_folder">Choose folder…</string>
+    <string name="save_share_after">Share after saving</string>
+    <string name="save_cancelled">Saving cancelled</string>
+    <string name="saved_title_single">Saved successfully</string>
+    <string name="saved_location">Location: %1$s</string>
+    <string name="saved_to">Saved to %1$s</string>
+    <string name="location_custom">Custom location</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic colors (Material You)</string>
+    <string name="settings_saving">Saving</string>
+    <string name="settings_default_location">Default save location</string>
+    <string name="settings_save_device">Device storage (Documents / Pictures › DocStudio)</string>
+    <string name="settings_save_ask">Choose a location each time</string>
+    <string name="settings_share_after">Share after saving</string>
+    <string name="settings_output">Output &amp; conversion</string>
+    <string name="settings_image_format">Default image format</string>
+    <string name="format_jpg">JPG</string>
+    <string name="format_png">PNG</string>
+    <string name="settings_jpeg_quality">JPG quality: %1$d%%</string>
+    <string name="settings_page_size">Default page size</string>
+    <string name="settings_ocr">Use OCR for scanned PDF pages</string>
+    <string name="settings_permissions_storage">Permissions &amp; storage</string>
+    <string name="settings_manage_permissions">Manage file permissions</string>
+    <string name="settings_cache_size">Temporary files: %1$s</string>
+    <string name="settings_clear_cache">Clear temp files</string>
+    <string name="settings_cache_cleared">Temporary files cleared</string>
+    <string name="settings_clear_recents">Clear file list</string>
+    <string name="settings_clear_recents_message">Your files stay on the device. Only the list inside DocStudio is cleared.</string>
+    <string name="settings_recents_cleared">File list cleared</string>
+    <string name="settings_version">DocStudio v%1$s</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Allow file access</string>
+    <string name="perm_desc">On Android 9 and older, DocStudio needs storage access to save your documents and images.</string>
+    <string name="perm_storage_title">Device storage</string>
+    <string name="perm_storage_desc">Needed on Android 9 and older to save your files</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_allowed">Allowed</string>
+    <string name="perm_continue">Continue</string>
+    <string name="perm_continue_limited">Continue with limited access</string>
+    <string name="perm_skip">Skip for now</string>
+    <string name="perm_privacy_note">Everything is processed on your device. Your documents are never uploaded.</string>
+    <string name="perm_denied_title">Permission needed</string>
+    <string name="perm_denied_message">Access was denied. You can enable it from the app settings at any time.</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_status_granted">✓ File permissions granted</string>
+    <string name="perm_status_missing">Some file permissions are missing</string>
+
+    <!-- Progress -->
+    <string name="progress_creating_pdf">Creating PDF…</string>
+    <string name="progress_creating_document">Creating document…</string>
+    <string name="progress_creating_image">Creating image…</string>
+    <string name="progress_rendering_pages">Rendering pages…</string>
+    <string name="progress_converting">Converting…</string>
+    <string name="progress_reading_pages">Reading pages…</string>
+    <string name="progress_writing_docx">Writing Word document…</string>
+    <string name="progress_reading_text">Reading text…</string>
+    <string name="progress_preparing">Preparing files…</string>
+    <string name="progress_opening">Opening…</string>
+    <string name="progress_saving">Saving…</string>
+    <string name="progress_count">%1$d of %2$d</string>
+
+    <!-- Actions -->
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="action_done">Done</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_more">More options</string>
+    <string name="action_back">Back</string>
+    <string name="action_remove_from_list">Remove from list</string>
+    <string name="share_via">Share via</string>
+
+    <!-- Errors -->
+    <string name="error_title">Something went wrong</string>
+    <string name="error_generic">An unexpected error occurred. Please try again.</string>
+    <string name="error_out_of_memory">The file is too large to process on this device. Try a lower quality setting.</string>
+    <string name="error_permission">Permission denied. Check DocStudio\'s file permissions in Settings.</string>
+    <string name="error_storage_permission">Storage permission is required to save files. Grant it in Settings › Manage file permissions.</string>
+    <string name="error_read_file">Unable to read the selected file.</string>
+    <string name="error_decode_image">This image format is not supported.</string>
+    <string name="error_create_file">Unable to create the file in this location.</string>
+    <string name="error_invalid_docx">This is not a valid Word (.docx) document.</string>
+    <string name="error_legacy_doc">Old .doc files are not supported. Open the file in Word or Google Docs, save it as .docx, then try again.</string>
+    <string name="error_open_pdf">Unable to open this PDF. It may be damaged or password protected.</string>
+    <string name="error_no_text_found">No text was found in this PDF. Its pages look like photos or pictures without writing, so there is nothing to put in a Word file. OCR can only read English and other Latin-script text.</string>
+    <string name="error_no_text_try_ocr">No text found. This looks like a scanned PDF — turn on “Read scanned pages with OCR” and try again.</string>
+    <string name="error_empty_document">Add some text first.</string>
+    <string name="error_nothing_produced">Nothing was produced. Please check your input.</string>
+    <string name="error_name_required">Enter a file name</string>
+    <string name="error_scanner_unavailable">The document scanner is unavailable on this device. Make sure Google Play services is up to date.\n\n%1$s</string>
+    <string name="error_no_app_to_open">No app found to open this file</string>
+    <string name="error_no_app_to_share">No app available to share this file</string>
+    <string name="error_file_missing">This file is no longer available</string>
+    <string name="error_delete">Unable to delete this file. It may have been created before a reinstall.</string>
+</resources>
