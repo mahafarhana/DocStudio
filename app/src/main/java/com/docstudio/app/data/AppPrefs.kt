@@ -41,7 +41,7 @@ object AppPrefs {
         set(value) = sp.edit { putInt(K_NIGHT, value) }
 
     var dynamicColor: Boolean
-        get() = sp.getBoolean(K_DYNAMIC, true)
+        get() = sp.getBoolean(K_DYNAMIC, false)
         set(value) = sp.edit { putBoolean(K_DYNAMIC, value) }
 
     var saveLocation: SaveLocation

@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         // BottomNavigationView pads itself for the navigation bar.
-        applySystemBarInsets(binding.root, padBottom = false)
+        applySystemBarInsets(binding.root, binding.appBar, padBottom = false)
         setSupportActionBar(binding.toolbar)
 
         binding.bottomNav.setOnItemSelectedListener { item ->
@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateTitle(@IdRes id: Int) {
+        if (id == R.id.nav_home) binding.toolbar.setLogo(R.drawable.ic_logo) else binding.toolbar.logo = null
         supportActionBar?.title = getString(
             when (id) {
                 R.id.nav_files -> R.string.files_title

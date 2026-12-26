@@ -65,7 +65,7 @@ class StateTest {
         assertEquals(PageSize.A4, AppPrefs.pageSize)
         assertEquals(ScanFilter.MAGIC, AppPrefs.scanFilter)
         assertEquals(90, AppPrefs.jpegQuality)
-        assertTrue(AppPrefs.ocrFallback && AppPrefs.dynamicColor)
+        assertTrue(AppPrefs.ocrFallback && !AppPrefs.dynamicColor)
         assertFalse(AppPrefs.shareAfterSave || AppPrefs.onboardingDone)
     }
     @Test fun prefs_persistAcrossInit() {

@@ -10,8 +10,11 @@ import android.graphics.Paint
 import android.net.Uri
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
+import androidx.core.view.children
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
@@ -76,14 +79,18 @@ class UiSmokeTest {
         throw AssertionError("Timed out waiting for $what")
     }
 
-    /** The toolbar must sit fully below the status bar (edge-to-edge insets applied). */
+    /** The bar's colour runs behind the status bar, but its title and buttons must sit below it. */
     private fun assertClearsStatusBar(activity: Activity, name: String) {
-        val toolbar = activity.findViewById<View>(R.id.toolbar) ?: return
+        val toolbar = activity.findViewById<ViewGroup>(R.id.toolbar) ?: return
         val insets = ViewCompat.getRootWindowInsets(activity.window.decorView) ?: return
         val top = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()).top
-        val location = IntArray(2).also { toolbar.getLocationOnScreen(it) }
-        Log.i("DSSmoke", "$name: status bar=$top toolbar y=${location[1]}")
-        assertTrue("$name toolbar (y=${location[1]}) under status bar ($top)", location[1] >= top)
+        val contents = toolbar.children.filter { it.isVisible && it.height > 0 }.toList()
+        assertTrue("$name toolbar is empty", contents.isNotEmpty())
+        contents.forEach { view ->
+            val y = IntArray(2).also { view.getLocationOnScreen(it) }[1]
+            Log.i("DSSmoke", "$name: status bar=$top ${view.javaClass.simpleName} y=$y")
+            assertTrue("$name ${view.javaClass.simpleName} (y=$y) under status bar ($top)", y >= top)
+        }
     }
 
     private fun <A : Activity> open(intent: Intent, name: String, block: (ActivityScenario<A>) -> Unit = {}) {

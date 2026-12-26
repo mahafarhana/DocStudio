@@ -1,16 +1,19 @@
 package com.docstudio.app.ui.common
 
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import com.docstudio.app.R
 import com.docstudio.app.data.FileKind
@@ -21,16 +24,20 @@ import com.google.android.material.chip.ChipGroup
 /**
  * Draws the activity edge-to-edge (mandatory from API 35) and pads [root] so content clears the
  * status bar, navigation bar, display cutout and keyboard. With [padBottom] false the bottom inset
- * is passed on instead, for screens whose bottom bar handles it itself.
+ * is passed on instead, for screens whose bottom bar handles it itself. An [appBar] is stretched up
+ * behind the status bar, whose icons are then white because the bar is dark in both themes.
  */
-fun ComponentActivity.applySystemBarInsets(root: View, padBottom: Boolean = true) {
-    enableEdgeToEdge()
+fun ComponentActivity.applySystemBarInsets(root: View, appBar: View? = null, padBottom: Boolean = true) {
+    if (appBar == null) enableEdgeToEdge() else enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+    val barHeight = appBar?.layoutParams?.height ?: 0
     ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
         val bars = insets.getInsets(
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or
                 WindowInsetsCompat.Type.ime()
         )
-        view.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = if (padBottom) bars.bottom else 0)
+        view.updatePadding(left = bars.left, top = if (appBar == null) bars.top else 0, right = bars.right, bottom = if (padBottom) bars.bottom else 0)
+        appBar?.updatePadding(top = bars.top)
+        if (barHeight > 0) appBar?.updateLayoutParams { height = barHeight + bars.top }
         if (padBottom) WindowInsetsCompat.CONSUMED else insets
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's page, cropped, for the app bar. The empty space on the right is the gap to the title. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="30dp"
+    android:viewportWidth="60"
+    android:viewportHeight="50">
+    <group android:translateX="-34" android:translateY="-30">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M38,30h22l14,14v32a4,4 0,0 1,-4 4h-32a4,4 0,0 1,-4 -4v-42a4,4 0,0 1,4 -4z" />
+        <path
+            android:fillColor="#C5CCFF"
+            android:pathData="M60,30v10a4,4 0,0 0,4 4h10z" />
+        <path
+            android:fillColor="@color/launcher_background"
+            android:pathData="M42,52h24v4h-24zM42,61h24v4h-24zM42,70h15v4h-15z" />
+    </group>
+</vector>

@@ -89,7 +89,7 @@ class PdfViewerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityPdfViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        applySystemBarInsets(binding.root)
+        applySystemBarInsets(binding.root, binding.toolbar)
         val uri = intent.data ?: return finish()
         binding.toolbar.setNavigationOnClickListener { finish() }
         binding.toolbar.setOnMenuItemClickListener { item ->

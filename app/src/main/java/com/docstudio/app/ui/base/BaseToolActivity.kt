@@ -52,7 +52,7 @@ abstract class BaseToolActivity : AppCompatActivity() {
 
     /** Wires the toolbar's back arrow and fits the screen ([root]) inside the system bars. */
     protected fun bindToolbar(root: View, toolbar: MaterialToolbar) {
-        applySystemBarInsets(root)
+        applySystemBarInsets(root, toolbar)
         toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
 
