@@ -30,7 +30,7 @@ data class SavedItem(
 )
 
 object FileSaver {
-    const val FOLDER = "DocStudio"
+    const val FOLDER = "Paperzo"
 
     fun deviceLocationLabel(mime: String): String {
         val root = if (mime.startsWith("image/")) Environment.DIRECTORY_PICTURES else Environment.DIRECTORY_DOCUMENTS

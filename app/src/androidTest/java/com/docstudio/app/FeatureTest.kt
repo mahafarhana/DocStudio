@@ -529,7 +529,7 @@ class FeatureTest {
     @Test
     fun utils_namesAndSizes() {
         assertEquals("a_b_c", FileUtils.sanitize("a/b:c"))
-        assertEquals("DocStudio", FileUtils.sanitize("   "))
+        assertEquals("Paperzo", FileUtils.sanitize("   "))
         assertEquals("1.5 KB", FileUtils.formatSize(1536))
         assertEquals("—", FileUtils.formatSize(-1))
         assertTrue(FileUtils.isPlainText(context, Uri.fromFile(file("txt").apply { writeText("x") }), "notes.txt"))

@@ -45,7 +45,7 @@ object FileActions {
         Toast.makeText(context, error, Toast.LENGTH_LONG).show()
     }
 
-    /** DocStudio opens these types too, but the user asked for another app. */
+    /** Paperzo opens these types too, but the user asked for another app. */
     private fun withoutOurselves(context: Context, intent: Intent): Intent =
         Intent.createChooser(intent, context.getString(R.string.open_in_other_app)).putExtra(
             Intent.EXTRA_EXCLUDE_COMPONENTS,

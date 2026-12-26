@@ -88,7 +88,7 @@ object FileUtils {
             if (bytes > MAX_NAME_BYTES || out.length + chars > MAX_NAME_CHARS) break
             out.appendCodePoint(codePoint)
         }
-        return out.trim().toString().ifBlank { "DocStudio" }
+        return out.trim().toString().ifBlank { "Paperzo" }
     }
 
     fun formatSize(bytes: Long): String {

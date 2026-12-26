@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DocStudio</string>
+    <string name="app_name">Paperzo</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -175,7 +175,7 @@
     <string name="kind_image">Image</string>
     <string name="kind_file">File</string>
     <string name="file_missing_title">File not found</string>
-    <string name="file_missing_message">“%1$s” was moved or deleted outside DocStudio.</string>
+    <string name="file_missing_message">“%1$s” was moved or deleted outside Paperzo.</string>
     <string name="delete_title">Delete file?</string>
     <string name="delete_message">“%1$s” will be permanently deleted from your device.</string>
     <string name="file_deleted">File deleted</string>
@@ -205,7 +205,7 @@
     <string name="settings_dynamic_color">Dynamic colors (Material You)</string>
     <string name="settings_saving">Saving</string>
     <string name="settings_default_location">Default save location</string>
-    <string name="settings_save_device">Device storage (Documents / Pictures › DocStudio)</string>
+    <string name="settings_save_device">Device storage (Documents / Pictures › Paperzo)</string>
     <string name="settings_save_ask">Choose a location each time</string>
     <string name="settings_share_after">Share after saving</string>
     <string name="settings_output">Output &amp; conversion</string>
@@ -221,17 +221,17 @@
     <string name="settings_clear_cache">Clear temp files</string>
     <string name="settings_cache_cleared">Temporary files cleared</string>
     <string name="settings_clear_recents">Clear file list</string>
-    <string name="settings_clear_recents_message">Your files stay on the device. Only the list inside DocStudio is cleared.</string>
+    <string name="settings_clear_recents_message">Your files stay on the device. Only the list inside Paperzo is cleared.</string>
     <string name="settings_recents_cleared">File list cleared</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_privacy_online">Full policy</string>
     <string name="settings_privacy_url" translatable="false">https://github.com/mahafarhana/DocStudio/blob/main/PRIVACY.md</string>
-    <string name="settings_privacy_text">Your documents, photos, scans, signatures and passwords are processed on this device. DocStudio does not upload them, and its developer cannot see them.\n\nDocStudio keeps your settings, a list of saved files and your Doc Maker draft inside the app. Temporary copies are cleaned up automatically. Uninstalling the app deletes this data.\n\nScanning and text recognition use Google ML Kit and Google Play services. Google may collect technical data about them, such as device information, performance and errors, but not your documents.\n\nNo accounts, no ads and no tracking by the developer.</string>
-    <string name="settings_version">DocStudio v%1$s</string>
+    <string name="settings_privacy_text">Your documents, photos, scans, signatures and passwords are processed on this device. Paperzo does not upload them, and its developer cannot see them.\n\nPaperzo keeps your settings, a list of saved files and your Doc Maker draft inside the app. Temporary copies are cleaned up automatically. Uninstalling the app deletes this data.\n\nScanning and text recognition use Google ML Kit and Google Play services. Google may collect technical data about them, such as device information, performance and errors, but not your documents.\n\nNo accounts, no ads and no tracking by the developer.</string>
+    <string name="settings_version">Paperzo v%1$s</string>
 
     <!-- Permissions -->
     <string name="perm_title">Allow file access</string>
-    <string name="perm_desc">On Android 9 and older, DocStudio needs storage access to save your documents and images.</string>
+    <string name="perm_desc">On Android 9 and older, Paperzo needs storage access to save your documents and images.</string>
     <string name="perm_storage_title">Device storage</string>
     <string name="perm_storage_desc">Needed on Android 9 and older to save your files</string>
     <string name="perm_allow">Allow</string>
@@ -279,7 +279,7 @@
     <string name="error_title">Something went wrong</string>
     <string name="error_generic">An unexpected error occurred. Please try again.</string>
     <string name="error_out_of_memory">The file is too large to process on this device. Try a lower quality setting.</string>
-    <string name="error_permission">Permission denied. Check DocStudio\'s file permissions in Settings.</string>
+    <string name="error_permission">Permission denied. Check Paperzo\'s file permissions in Settings.</string>
     <string name="error_storage_permission">Storage permission is required to save files. Grant it in Settings › Manage file permissions.</string>
     <string name="error_read_file">Unable to read the selected file.</string>
     <string name="error_decode_image">This image format is not supported.</string>
@@ -309,7 +309,7 @@
     <string name="edit_word_leave_message">Your changes to this file will be lost.</string>
     <string name="action_leave">Leave</string>
     <string name="open_word_title">Open Word file</string>
-    <string name="open_word_edit">Edit in DocStudio</string>
+    <string name="open_word_edit">Edit in Paperzo</string>
     <string name="open_in_other_app">Open in another app</string>
 
     <!-- Existing PDFs -->

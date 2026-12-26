@@ -9,7 +9,7 @@ import com.docstudio.app.ui.tools.EditWordActivity
 import com.docstudio.app.ui.tools.PdfViewerActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Opens PDFs in DocStudio's own viewer, and asks for Word files because many phones cannot edit them. */
+/** Opens PDFs in Paperzo's own viewer, and asks for Word files because many phones cannot edit them. */
 fun Context.openDocument(uri: Uri, mime: String) {
     when (mime) {
         Mime.PDF -> startActivity(PdfViewerActivity.intent(this, uri))

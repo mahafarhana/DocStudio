@@ -144,8 +144,8 @@ class StateTest {
         assertTrue(FileUtils.isPlainText(app, uri, "A.TXT")); assertFalse(FileUtils.isPlainText(app, uri, "a.docx"))
     }
     @Test fun locationLabel_byType() {
-        assertEquals("Pictures/DocStudio", FileSaver.deviceLocationLabel(Mime.PNG))
-        assertEquals("Documents/DocStudio", FileSaver.deviceLocationLabel(Mime.PDF))
+        assertEquals("Pictures/Paperzo", FileSaver.deviceLocationLabel(Mime.PNG))
+        assertEquals("Documents/Paperzo", FileSaver.deviceLocationLabel(Mime.PDF))
     }
     @Test fun saveToUri_writesContent() {
         val uri = Uri.parse("content://t/out"); val sink = ByteArrayOutputStream()

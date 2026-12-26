@@ -4,15 +4,15 @@ Files in this folder: `icon-512.png`, `feature-1024x500.png`, `screenshots/1.png
 
 ## App name
 
-DocStudio: PDF, Scan & Sign
+Paperzo: PDF Scanner & Editor
 
 ## Short description
 
-Scan, edit, convert, sign and protect PDF and Word files on your phone.
+PDF scanner, converter & editor. Scan, sign, merge, compress and edit Word files
 
 ## Full description
 
-DocStudio puts everyday document work in one app. Your files are processed on your phone. No account and no ads.
+Paperzo is a PDF scanner, PDF converter and PDF page editor in one app. Scan documents, turn photos into PDF, convert PDF to Word, sign, merge and compress, all processed on your phone. No account and no ads.
 
 SCAN
 • Scan paper with the camera, with automatic edges and cropping
@@ -22,7 +22,8 @@ SCAN
 EDIT AND SIGN
 • Change the text in a Word file and keep its layout
 • Draw your signature and place it on a PDF
-• Join, split, reorder, rotate and remove PDF pages
+• Merge, split, reorder, rotate and remove PDF pages
+• To change the text of a PDF, convert it to Word and edit it there
 
 CONVERT
 • PDF to an editable Word file
@@ -38,7 +39,7 @@ PROTECT AND SHARE
 
 Good to know: complex layouts may look slightly different after converting. Word to PDF keeps the text and simple formatting, not every picture, colour or table style. Older .doc files are not supported.
 
-DocStudio is an independent app. It is not made by or connected with Microsoft or Adobe. Word is a trademark of Microsoft.
+Paperzo is an independent app. It is not made by or connected with Microsoft or Adobe. Word is a trademark of Microsoft.
 
 ## Store settings
 
@@ -57,7 +58,7 @@ DocStudio is an independent app. It is not made by or connected with Microsoft o
 
 ## Data safety
 
-Based on the [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure). Google's libraries send this technical data; DocStudio itself sends nothing.
+Based on the [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure). Google's libraries send this technical data; Paperzo itself sends nothing.
 
 - Collects or shares user data: Yes (collected, not shared)
 - Encrypted in transit: Yes

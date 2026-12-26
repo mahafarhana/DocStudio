@@ -1,4 +1,6 @@
-# DocStudio — PDF & Document Toolkit for Android
+# Paperzo — PDF Scanner, Converter & Document Toolkit for Android
+
+The code, repository and package id (`com.docstudio.app`) keep the project's first name, DocStudio.
 
 Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / targetSdk 36
 
@@ -14,7 +16,7 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 | 6 | Image scanner | `ui/tools/ScannerActivity` (IMAGE) — ML Kit Document Scanner → JPG pages + **Extract text (OCR)** → copy or save as Word |
 | 7 | Full PDF scanner | `ui/tools/ScannerActivity` (PDF) — multi-page scan with auto-edge detection, crop, rotate, filters → PDF |
 | 8 | File permission | `ui/permission/PermissionActivity` + `permission/PermissionHelper` — no runtime permissions on Android 10+ (photo picker + SAF); storage-write prompt only on Android 8–9, permanent-denial → Settings |
-| 9 | Saving option | `ui/base/SaveOptionsSheet` + `storage/FileSaver` — rename, Device storage (Documents/DocStudio or Pictures/DocStudio via MediaStore), **Choose location / folder** (SAF), share-after-save, Open/Share result dialog |
+| 9 | Saving option | `ui/base/SaveOptionsSheet` + `storage/FileSaver` — rename, Device storage (Documents/Paperzo or Pictures/Paperzo via MediaStore), **Choose location / folder** (SAF), share-after-save, Open/Share result dialog |
 | 10 | Most-used UI | Bottom navigation (Home · My Files · Settings), tool grid, hero scan card — the layout pattern used by Adobe Scan, CamScanner, iLovePDF |
 | 11 | Modern features | Material You dynamic color, dark mode, splash screen API, photo picker (no permission needed), on-device OCR, offline processing, live previews, search + filter chips, rotation-safe background work |
 | 12 | User friendly | Empty states with actions, progress with page counters, clear error messages, undo-safe confirmations, autosaved drafts |
@@ -41,7 +43,7 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 ## Tests
 
 - **On the PC** (no device needed, about 1–2 minutes): `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`). The first run downloads about 300 MB into `.gradle/`.
-- **On a device or emulator:** `./gradlew connectedDebugAndroidTest`. This installs the app and changes its data, so avoid a phone where you use DocStudio.
+- **On a device or emulator:** `./gradlew connectedDebugAndroidTest`. This installs the app and changes its data, so avoid a phone where you use Paperzo.
 
 ## Publishing to Google Play
 

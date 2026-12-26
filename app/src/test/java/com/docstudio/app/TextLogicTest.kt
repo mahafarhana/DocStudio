@@ -24,7 +24,7 @@ class TextLogicTest {
     @Test fun sanitize_replacesEveryForbiddenCharacter() =
         assertEquals("a_b_c_d_e_f_g_h_i_j_k_l_m", FileUtils.sanitize("a\\b/c:d*e?f\"g<h>i|j\nk\rl\tm"))
     @Test fun sanitize_trims() = assertEquals("a b", FileUtils.sanitize("  a b "))
-    @Test fun sanitize_blankFallsBack() = assertEquals("DocStudio", FileUtils.sanitize(""))
+    @Test fun sanitize_blankFallsBack() = assertEquals("Paperzo", FileUtils.sanitize(""))
     @Test fun sanitize_keepsUnicode() = assertEquals("পিতার নাম", FileUtils.sanitize("পিতার নাম"))
     @Test fun sanitize_blocksPathTraversal() = assertFalse(FileUtils.sanitize("../../etc/passwd").contains('/'))
     @Test fun sanitize_limitsLength() = assertEquals(120, FileUtils.sanitize("x".repeat(500)).length)
