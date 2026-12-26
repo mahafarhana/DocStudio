@@ -8,12 +8,12 @@
     android:paddingEnd="20dp">
 
     <com.google.android.material.card.MaterialCardView
-        style="@style/Widget.DocStudio.Card.Outlined"
+        style="@style/Widget.Paperzo.Card.Outlined"
         android:layout_width="match_parent"
         android:layout_height="200dp"
         app:cardBackgroundColor="#FFFFFF">
 
-        <com.docstudio.app.ui.common.SignaturePadView
+        <com.paperzo.app.ui.common.SignaturePadView
             android:id="@+id/signaturePad"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

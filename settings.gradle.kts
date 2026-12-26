@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DocStudio"
+rootProject.name = "Paperzo"
 include(":app")

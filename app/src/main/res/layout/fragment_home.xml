@@ -94,7 +94,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/section_tools"
-            android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+            android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTools"
@@ -117,7 +117,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/section_recent"
-                android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+                android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSeeAll"

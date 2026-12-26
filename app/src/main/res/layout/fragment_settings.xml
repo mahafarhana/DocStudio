@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/settings_appearance"
-            android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+            android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -37,7 +37,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_theme"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.button.MaterialButtonToggleGroup
                     android:id="@+id/toggleTheme"
@@ -87,7 +87,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/settings_saving"
-            android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+            android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -105,7 +105,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_default_location"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <RadioGroup
                     android:id="@+id/rgSaveLocation"
@@ -141,7 +141,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/settings_output"
-            android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+            android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -159,7 +159,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/settings_image_format"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.button.MaterialButtonToggleGroup
                     android:id="@+id/toggleFormat"
@@ -191,7 +191,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/sliderQuality"
@@ -206,7 +206,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/settings_page_size"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.button.MaterialButtonToggleGroup
                     android:id="@+id/togglePage"
@@ -248,7 +248,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/settings_permissions_storage"
-            android:textAppearance="@style/TextAppearance.DocStudio.Section" />
+            android:textAppearance="@style/TextAppearance.Paperzo.Section" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"

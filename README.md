@@ -1,6 +1,6 @@
 # Paperzo — PDF Scanner, Converter & Document Toolkit for Android
 
-The code, repository and package id (`com.docstudio.app`) keep the project's first name, DocStudio.
+Package id: `com.paperzo.app`. The repository keeps the project's first name, DocStudio.
 
 Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / targetSdk 36
 
@@ -36,7 +36,7 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 
 ## Run it
 
-1. Open the `DocStudio` folder in a recent **Android Studio** (tested with 2026.1; the project uses AGP 9.3 and Gradle 9.5).
+1. Open the project folder in a recent **Android Studio** (tested with 2026.1; the project uses AGP 9.3 and Gradle 9.5).
 2. Let Gradle sync. Command line: `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`).
 3. Run on a device or emulator **with Google Play services** (required for the document scanner; OCR works offline).
 
@@ -90,8 +90,8 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 ## Architecture
 
 ```
-app/src/main/java/com/docstudio/app
-├── DocStudioApp.kt            App init: prefs, theme, dynamic color, PDFBox, temp-file cleanup
+app/src/main/java/com/paperzo/app
+├── PaperzoApp.kt            App init: prefs, theme, dynamic color, PDFBox, temp-file cleanup
 ├── data/                      AppPrefs, RecentFilesStore (StateFlow), Mime/FileKind
 ├── engine/                    PdfBuilder, DocxWriter, DocxReader, PdfToWord, PdfLayoutReader, PdfEditor, DocxEditor,
 │                              LayoutDocxWriter, PdfTextExtractor, PdfPages,

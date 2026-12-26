@@ -58,7 +58,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPdfPick"
-                    style="@style/Widget.DocStudio.Card.Outlined"
+                    style="@style/Widget.Paperzo.Card.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clickable="true"
@@ -121,7 +121,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_image_format"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupImgFormat"
                     android:layout_width="match_parent"
@@ -147,7 +147,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_resolution"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupResolution"
                     android:layout_width="match_parent"
@@ -224,7 +224,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_size"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupCardSize"
                     android:layout_width="match_parent"
@@ -256,7 +256,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_style"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupPalette"
                     android:layout_width="match_parent"
@@ -300,7 +300,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_alignment"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupAlign"
                     android:layout_width="match_parent"
@@ -326,7 +326,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/label_text_size"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/sliderTextSize"

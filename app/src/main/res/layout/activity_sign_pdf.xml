@@ -64,7 +64,7 @@
                 app:icon="@drawable/ic_folder" />
         </LinearLayout>
 
-        <com.docstudio.app.ui.common.SignaturePlacementView
+        <com.paperzo.app.ui.common.SignaturePlacementView
             android:id="@+id/placement"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

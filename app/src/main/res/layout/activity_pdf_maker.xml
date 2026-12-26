@@ -87,7 +87,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/label_page_size"
-                android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
@@ -131,7 +131,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/label_quality"
-                android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
@@ -175,7 +175,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/label_scan_mode"
-                android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"

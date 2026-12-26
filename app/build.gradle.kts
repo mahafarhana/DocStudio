@@ -11,14 +11,14 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "com.docstudio.app"
+    namespace = "com.paperzo.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.docstudio.app"
+        applicationId = "com.paperzo.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
+        versionCode = 5
         versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

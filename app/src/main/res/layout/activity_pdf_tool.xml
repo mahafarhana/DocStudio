@@ -58,7 +58,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardFile"
-                style="@style/Widget.DocStudio.Card.Outlined"
+                style="@style/Widget.Paperzo.Card.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -123,7 +123,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/compress_level"
-                    android:textAppearance="@style/TextAppearance.DocStudio.Label" />
+                    android:textAppearance="@style/TextAppearance.Paperzo.Label" />
 
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupLevel"
