@@ -181,11 +181,37 @@ class PdfToWordTest {
         assertEquals("starts at the whole first letter", 150f, result.rows.single().segments.single().left, 1f)
     }
 
+    private fun paragraphs(draw: Canvas.() -> Unit) = Regex("<w:p>.*?</w:p>").findAll(
+        parts(convert(onePage(draw))).getValue("word/document.xml").decodeToString()
+    ).map { p -> Regex("<w:t [^>]*>([^<]*)").findAll(p.value).joinToString("") { it.groupValues[1] } }.filter { it.isNotEmpty() }.toList()
+
+    @Test fun wrappedLinesBecomeOneEditableParagraph() = assertEquals(listOf(LETTER.joinToString(" "), "Regards"), paragraphs {
+        LETTER.forEachIndexed { i, line -> text(40f, 100f + i * 15, line) }
+        text(40f, 100f + LETTER.size * 15, "Regards")
+    })
+    @Test fun shortLinesStaySeparateParagraphs() = assertEquals(listOf("House 12", "Road 5", "Dhaka 1207"), paragraphs {
+        text(40f, 100f, "House 12"); text(40f, 115f, "Road 5"); text(40f, 130f, "Dhaka 1207")
+    })
+    @Test fun headingIsNotJoinedToTheTextBelow() {
+        val result = paragraphs { text(40f, 100f, LETTER[0], font = PDType1Font.HELVETICA_BOLD); LETTER.forEachIndexed { i, l -> text(40f, 115f + i * 15, l) } }
+        assertEquals(2, result.size)
+    }
+    @Test fun listItemsStaySeparate() {
+        val result = paragraphs { text(40f, 100f, "1. " + LETTER[0]); text(40f, 115f, "2. " + LETTER[1]) }
+        assertEquals(2, result.size)
+    }
+
     /** Writes a sample PDF and its conversions for comparing by eye in Word: -DkeepSamples=folder. */
     @Test fun writeSamples() {
         val dir = File(System.getProperty("keepSamples") ?: return)
         val file = pdf(SAMPLE, { text(40f, 66f, "Second page", 18f); text(40f, 100f, "Back to normal text.") })
         file.copyTo(File(dir, "sample.pdf"), overwrite = true)
+        val letter = onePage {
+            image(40f, 40f, 40f, 40f, Color.RED); text(100f, 66f, "Editable letter", 20f, PDType1Font.HELVETICA_BOLD)
+            LETTER.forEachIndexed { i, line -> text(40f, 120f + i * 15, line) }
+            text(40f, 120f + LETTER.size * 15 + 12, "Name: Rahim"); text(480f, 120f + LETTER.size * 15 + 12, "Date: 26 Dec")
+        }
+        letter.copyTo(File(dir, "letter.pdf"), overwrite = true); File(dir, "letter.docx").writeBytes(convert(letter))
         bengali().let { it.copyTo(File(dir, "bengali.pdf"), overwrite = true); File(dir, "bengali.docx").writeBytes(convert(it)) }
         File(dir, "pages.docx").writeBytes(convert(file)); File(dir, "flow.docx").writeBytes(convert(file, false))
     }
@@ -193,6 +219,12 @@ class PdfToWordTest {
     private companion object {
         const val W = 595f
         const val H = 842f
+        val LETTER = listOf(
+            "We are pleased to confirm that your order has been received and is now being prepared by our",
+            "team in Dhaka. The goods will leave our warehouse on Monday and should reach your office in",
+            "three working days. Please check every box when it arrives and tell us at once if anything is",
+            "missing or damaged."
+        )
         val SAMPLE: Canvas.() -> Unit = {
             image(40f, 40f, 48f, 48f, Color.rgb(230, 120, 0))
             text(100f, 62f, "Rahim Trading", 20f, PDType1Font.HELVETICA_BOLD)

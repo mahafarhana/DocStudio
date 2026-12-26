@@ -13,7 +13,8 @@ import kotlin.math.roundToLong
 
 /**
  * Writes [LayoutPage]s as a Word document that looks like the source. Text rows are ordinary editable
- * paragraphs with exact spacing, indents and tab stops; pictures float behind them. Rows that would
+ * paragraphs with matching spacing, indents and tab stops, and wrapped lines are joined so the text
+ * re-flows when edited; pictures float behind them. Rows that would
  * collide with the one above (side-by-side blocks of different sizes) become text boxes.
  *
  * With [keepPages] each source page is one Word page; otherwise everything flows continuously.
@@ -33,8 +34,16 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
         put("word/settings.xml", SETTINGS.toByteArray())
     }
 
-    private class Line(val row: TextRow, val top: Float, val height: Float, val before: Float) {
+    private class Line(val row: TextRow, val top: Float, val height: Float, val before: Float)
+
+    /** One Word paragraph: a single row, or the wrapped lines of running text. */
+    private class Block(first: Line) {
+        val lines = mutableListOf(first)
         val floats = StringBuilder()
+        val first get() = lines.first()
+        val last get() = lines.last()
+        val pitch get() = if (lines.size < 2) 0f else (last.row.baseline - first.row.baseline) / (lines.size - 1)
+        val bottom get() = last.top + last.height
     }
 
     fun addPage(page: LayoutPage) {
@@ -61,14 +70,16 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
             }
         }
 
+        val blocks = toBlocks(lines)
+
         // Kept pages position everything on the page. Flowing text can't, so there each float hangs
         // on the paragraph it sits next to and travels with it.
         val pageFloats = StringBuilder()
         fun place(x: Float, y: Float, xml: (Float, String) -> String) {
-            val host = if (keepPages) null else lines.lastOrNull { it.top <= y + 2 } ?: lines.firstOrNull()
+            val host = if (keepPages) null else blocks.lastOrNull { it.first.top <= y + 2 } ?: blocks.firstOrNull()
             if (host == null) pageFloats.append(xml(if (keepPages) y else y - start, if (keepPages) "page" else "paragraph"))
             // Word measures from above the paragraph's "space before".
-            else host.floats.append(xml(y - (host.top - host.before), "paragraph"))
+            else host.floats.append(xml(y - (host.first.top - host.first.before), "paragraph"))
         }
         page.pictures.forEach { p -> place(p.x, p.y) { y, from -> picture(p, y, from) } }
         val textRight = page.rows.flatMap { it.segments }.maxOfOrNull { it.right } ?: 0f
@@ -81,11 +92,14 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
         }
 
         body.append(emptyParagraph(0f, ANCHOR_HEIGHT, pageFloats.toString(), null))
-        var bottom = start + ANCHOR_HEIGHT
-        lines.forEach { line ->
-            body.append(textParagraph(line, page.width, textLeft, textRight))
-            bottom = line.top + line.height
+        blocks.forEachIndexed { i, block ->
+            val room = (blocks.getOrNull(i + 1)?.first?.let { it.top - it.before } ?: page.height) + (blocks.getOrNull(i + 1)?.first?.before ?: 0f)
+            body.append(
+                if (block.lines.size > 1) flowingParagraph(block, page.width)
+                else textParagraph(block, room - block.first.top, page.width, textLeft, textRight)
+            )
         }
+        val bottom = blocks.lastOrNull()?.bottom ?: (start + ANCHOR_HEIGHT)
         if (!keepPages) {
             val end = page.pictures.maxOfOrNull { it.y + it.height } ?: 0f
             val space = min(end, page.height - TOP_MARGIN * 2) - bottom
@@ -127,10 +141,90 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
     private fun emptyParagraph(before: Float, height: Float, floats: String, sectPr: String?): String =
         "<w:p><w:pPr>${spacing(before, height)}${sectPr.orEmpty()}</w:pPr>$floats</w:p>"
 
-    private fun spacing(before: Float, height: Float) =
-        "<w:spacing w:before=\"${twips(max(0f, before))}\" w:after=\"0\" w:line=\"${max(20, twips(height))}\" w:lineRule=\"exact\"/>"
+    /** With [growable] the line gets taller when someone enlarges its text, instead of cutting it off. */
+    private fun spacing(before: Float, height: Float, growable: Boolean = false) =
+        "<w:spacing w:before=\"${twips(max(0f, before))}\" w:after=\"0\" w:line=\"${max(20, twips(height))}\" w:lineRule=\"${if (growable) "atLeast" else "exact"}\"/>"
 
-    private fun textParagraph(line: Line, pageWidth: Float, textLeft: Float, textRight: Float): String {
+    /** Joins lines that were only broken because the text reached the edge of its column. */
+    private fun toBlocks(lines: List<Line>): List<Block> {
+        val blocks = ArrayList<Block>()
+        for (line in lines) {
+            val block = blocks.lastOrNull()
+            if (block != null && continues(block, line, lines)) block.lines += line else blocks += Block(line)
+        }
+        return blocks
+    }
+
+    private fun continues(block: Block, next: Line, all: List<Line>): Boolean {
+        val above = block.last.row.segments.singleOrNull() ?: return false
+        val below = next.row.segments.singleOrNull() ?: return false
+        val aboveStyle = above.runs.last().style
+        val belowStyle = below.runs.first().style
+        val size = block.first.row.size
+        if (abs(next.row.size - size) > size * 0.12f || aboveStyle.bold != belowStyle.bold || aboveStyle.color != belowStyle.color) return false
+        val step = next.row.baseline - block.last.row.baseline
+        if (step < size || step > size * 1.8f) return false
+        if (BULLET.containsMatchIn(below.text)) return false
+        val shift = below.left - above.left
+        if (block.lines.size > 1) {
+            if (abs(shift) > 1.5f || abs(step - block.pitch) > 1.5f) return false
+        } else {
+            val bulleted = BULLET.containsMatchIn(above.text)
+            if (shift > (if (bulleted) size * 3 else 1.5f) || shift < -size * 4) return false
+        }
+        // The line above must be full: the first word below would not have fitted on it.
+        // Only text of the same style counts, as a heading may be wider than the text under it.
+        val column = all.mapNotNull { line ->
+            line.row.segments.singleOrNull()?.takeIf {
+                abs(it.left - below.left) < 1.5f && abs(line.row.size - size) <= size * 0.12f && it.runs.first().style.bold == belowStyle.bold
+            }?.right
+        }.fold(above.right, ::maxOf)
+        val word = below.text.substringBefore(' ').length
+        val wordWidth = (below.right - below.left) * (word + 1) / below.text.length
+        return above.right - above.left > size * 12 && above.right + wordWidth > column - 1
+    }
+
+    private fun flowingParagraph(block: Block, pageWidth: Float): String {
+        val segments = block.lines.map { it.row.segments.single() }
+        val left = segments[1].left
+        val right = segments.maxOf { it.right }
+        val full = segments.dropLast(1)
+        val justified = full.size > 1 && full.all { right - it.right < 1f }
+        val firstIndent = twips(segments[0].left - left)
+        val size = block.first.row.size
+        val sb = StringBuilder("<w:p><w:pPr>").append(spacing(block.first.before, block.pitch, naturalHeight(block.first.row) <= block.pitch))
+        sb.append("<w:ind w:left=\"${twips(left - SIDE_MARGIN)}\" w:right=\"${twips(pageWidth - SIDE_MARGIN - right - WRAP_SLACK)}\"")
+        if (firstIndent > 0) sb.append(" w:firstLine=\"$firstIndent\"") else if (firstIndent < 0) sb.append(" w:hanging=\"${-firstIndent}\"")
+        sb.append("/>")
+        if (justified) sb.append("<w:jc w:val=\"both\"/>")
+        sb.append("</w:pPr>").append(block.floats)
+        // Join runs across line ends so that a sentence is one piece of text, not one per line.
+        val runs = ArrayList<TextRun>()
+        segments.forEachIndexed { i, segment ->
+            segment.runs.forEachIndexed { j, run ->
+                val even = if (abs(run.style.size - size) <= size * 0.12f) run.copy(style = run.style.copy(size = size)) else run
+                val last = runs.lastOrNull()
+                val gap = if (i > 0 && j == 0 && last?.text?.endsWith("-") == false) " " else ""
+                if (last != null && last.style == even.style) runs[runs.lastIndex] = last.copy(text = last.text + gap + even.text)
+                else {
+                    if (last != null) runs[runs.lastIndex] = last.copy(text = last.text + gap)
+                    runs += even
+                }
+            }
+        }
+        runs.forEach { sb.append(run(it)) }
+        return sb.append("</w:p>").toString()
+    }
+
+    /** Height Word needs for a line of this row's fonts. */
+    private fun naturalHeight(row: TextRow): Float = row.segments.flatMap { it.runs }.maxOf { run ->
+        val ratio = if (run.text.any { it in '\u0980'..'\u09FF' }) 1.34f
+        else when (run.style.font) { "Arial", "Times New Roman", "Courier New" -> 1.16f; "Calibri", "Cambria", "Verdana", "Tahoma" -> 1.23f; else -> 1.34f }
+        run.style.size * ratio
+    }
+
+    private fun textParagraph(block: Block, room: Float, pageWidth: Float, textLeft: Float, textRight: Float): String {
+        val line = block.first
         val segments = line.row.segments
         val first = segments.first()
         val centered = segments.size == 1 && first.right - first.left < pageWidth * 0.8f &&
@@ -149,11 +243,11 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
             }
             sb.append("</w:tabs>")
         }
-        sb.append(spacing(line.before, line.height))
+        sb.append(spacing(line.before, line.height, naturalHeight(line.row) <= line.height && line.height <= room + 0.5f))
         if (centered) sb.append("<w:jc w:val=\"center\"/>")
         // The right indent reaches the page edge, so a slightly wider font doesn't wrap the line.
         else sb.append("<w:ind w:left=\"${twips(first.left - SIDE_MARGIN)}\" w:right=\"-${twips(SIDE_MARGIN)}\"/>")
-        sb.append("</w:pPr>").append(line.floats)
+        sb.append("</w:pPr>").append(block.floats)
         segments.forEachIndexed { i, s ->
             if (i > 0) sb.append("<w:r><w:tab/></w:r>")
             s.runs.forEach { sb.append(run(it)) }
@@ -223,6 +317,10 @@ class LayoutDocxWriter(out: OutputStream, private val keepPages: Boolean) : Clos
         /** Where Word puts the baseline inside an exact-height line, in font sizes from its top. */
         const val ASCENT = 0.96f
         const val LINE_HEIGHT = 1.2f
+
+        /** Extra column width in points, so rounding doesn't push a word to the next line. */
+        const val WRAP_SLACK = 2f
+        val BULLET = Regex("^(\\p{So}|[•‣▪●○*–-]|\\(?[0-9\u09E6-\u09EF]{1,3}[.)]|[a-zA-Z][.)])\\s")
         const val ANCHOR_HEIGHT = 1f
         const val TOP_MARGIN = 6f
         const val SIDE_MARGIN = 18f
