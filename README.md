@@ -4,6 +4,60 @@ Package id on Google Play: `com.mahafarhana.paperzo` (the code uses `com.paperzo
 
 Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / targetSdk 36
 
+## Screenshots
+
+Version 1.1.0 on a real phone, with sample files. The *Allow file access* screen is not shown: it appears only on Android 8 and 9.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/01-home.png" width="200" alt="Home screen"><br>Home</td>
+    <td align="center" width="25%"><img src="docs/screenshots/02-home-tools.png" width="200" alt="Home: more tools screen"><br>Home: more tools</td>
+    <td align="center" width="25%"><img src="docs/screenshots/03-home-recent.png" width="200" alt="Home: recent files screen"><br>Home: recent files</td>
+    <td align="center" width="25%"><img src="docs/screenshots/04-my-files.png" width="200" alt="My Files screen"><br>My Files</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/05-pdf-maker.png" width="200" alt="PDF Maker screen"><br>PDF Maker</td>
+    <td align="center" width="25%"><img src="docs/screenshots/06-doc-maker.png" width="200" alt="Doc Maker screen"><br>Doc Maker</td>
+    <td align="center" width="25%"><img src="docs/screenshots/07-pdf-to-images.png" width="200" alt="Image Maker: PDF to images screen"><br>Image Maker: PDF to images</td>
+    <td align="center" width="25%"><img src="docs/screenshots/08-text-to-image.png" width="200" alt="Image Maker: text to image screen"><br>Image Maker: text to image</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/09-pdf-to-word.png" width="200" alt="PDF to Word screen"><br>PDF to Word</td>
+    <td align="center" width="25%"><img src="docs/screenshots/10-word-to-pdf.png" width="200" alt="Word to PDF screen"><br>Word to PDF</td>
+    <td align="center" width="25%"><img src="docs/screenshots/11-scan-crop.png" width="200" alt="Scanning: crop and enhance screen"><br>Scanning: crop and enhance</td>
+    <td align="center" width="25%"><img src="docs/screenshots/12-image-scanner.png" width="200" alt="Image Scanner screen"><br>Image Scanner</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/13-extract-text.png" width="200" alt="Extract text (OCR) screen"><br>Extract text (OCR)</td>
+    <td align="center" width="25%"><img src="docs/screenshots/14-pdf-scanner.png" width="200" alt="PDF Scanner screen"><br>PDF Scanner</td>
+    <td align="center" width="25%"><img src="docs/screenshots/15-edit-word.png" width="200" alt="Edit Word screen"><br>Edit Word</td>
+    <td align="center" width="25%"><img src="docs/screenshots/16-organize-pdf.png" width="200" alt="Organize PDF screen"><br>Organize PDF</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/17-draw-signature.png" width="200" alt="Draw a signature screen"><br>Draw a signature</td>
+    <td align="center" width="25%"><img src="docs/screenshots/18-sign-pdf.png" width="200" alt="Sign PDF screen"><br>Sign PDF</td>
+    <td align="center" width="25%"><img src="docs/screenshots/19-compress-pdf.png" width="200" alt="Compress PDF screen"><br>Compress PDF</td>
+    <td align="center" width="25%"><img src="docs/screenshots/20-protect-pdf.png" width="200" alt="Protect PDF screen"><br>Protect PDF</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/21-watermark.png" width="200" alt="Watermark screen"><br>Watermark</td>
+    <td align="center" width="25%"><img src="docs/screenshots/22-pdf-viewer.png" width="200" alt="PDF viewer screen"><br>PDF viewer</td>
+    <td align="center" width="25%"><img src="docs/screenshots/23-save-file.png" width="200" alt="Save options screen"><br>Save options</td>
+    <td align="center" width="25%"><img src="docs/screenshots/24-saved.png" width="200" alt="Saved message screen"><br>Saved message</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/25-settings.png" width="200" alt="Settings screen"><br>Settings</td>
+    <td align="center" width="25%"><img src="docs/screenshots/26-settings-more.png" width="200" alt="Settings: output and storage screen"><br>Settings: output and storage</td>
+    <td align="center" width="25%"><img src="docs/screenshots/27-privacy-policy.png" width="200" alt="Privacy policy screen"><br>Privacy policy</td>
+    <td align="center" width="25%"><img src="docs/screenshots/28-dark-home.png" width="200" alt="Dark theme: Home screen"><br>Dark theme: Home</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/29-dark-my-files.png" width="200" alt="Dark theme: My Files screen"><br>Dark theme: My Files</td>
+    <td align="center" width="25%"><img src="docs/screenshots/30-dark-settings.png" width="200" alt="Dark theme: Settings screen"><br>Dark theme: Settings</td>
+    <td align="center" width="25%"><img src="docs/screenshots/31-dark-pdf-to-word.png" width="200" alt="Dark theme: PDF to Word screen"><br>Dark theme: PDF to Word</td>
+  </tr>
+</table>
+
 ## Requirement coverage
 
 | # | Requirement | Where it lives |
