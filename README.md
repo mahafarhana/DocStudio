@@ -59,11 +59,9 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 3. **Build the bundle:** `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
    Bump `versionCode` in `app/build.gradle.kts` for every upload.
 4. **Play Console:** enable Play App Signing, upload the `.aab` to *Internal testing* first, then fill in:
-   - **Privacy policy URL** (required).
-   - **Data safety:** documents never leave the device. The ML Kit / Play services libraries add
-     `INTERNET` and may send diagnostic/usage data to Google — declare that per
-     [ML Kit's data disclosure](https://developers.google.com/ml-kit/android-data-disclosure).
-   - Content rating questionnaire, target audience, store listing (icon 512×512, feature graphic 1024×500, ≥2 screenshots).
+   - **Privacy policy URL**: `https://github.com/mahafarhana/DocStudio/blob/main/PRIVACY.md` ([PRIVACY.md](PRIVACY.md)). The repository must stay public.
+   - Listing text, Data safety answers, icon, feature graphic and screenshots: [store/listing.md](store/listing.md).
+   - New personal developer accounts must run a closed test before they can publish to production.
 
 ## Demo walkthrough
 

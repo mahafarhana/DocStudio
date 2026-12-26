@@ -1,6 +1,8 @@
 package com.docstudio.app.ui.main
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -41,7 +43,23 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         binding.btnPermissions.setOnClickListener {
             startActivity(Intent(requireContext(), PermissionActivity::class.java))
         }
+        binding.btnPrivacy.setOnClickListener { showPrivacy() }
         binding.tvVersion.text = getString(R.string.settings_version, BuildConfig.VERSION_NAME)
+    }
+
+    private fun showPrivacy() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_privacy)
+            .setMessage(R.string.settings_privacy_text)
+            .setPositiveButton(R.string.action_ok, null)
+            .setNeutralButton(R.string.settings_privacy_online) { _, _ ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.settings_privacy_url))))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(requireContext(), R.string.settings_privacy_url, Toast.LENGTH_LONG).show()
+                }
+            }
+            .show()
     }
 
     override fun onResume() {

@@ -223,6 +223,10 @@
     <string name="settings_clear_recents">Clear file list</string>
     <string name="settings_clear_recents_message">Your files stay on the device. Only the list inside DocStudio is cleared.</string>
     <string name="settings_recents_cleared">File list cleared</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <string name="settings_privacy_online">Full policy</string>
+    <string name="settings_privacy_url" translatable="false">https://github.com/mahafarhana/DocStudio/blob/main/PRIVACY.md</string>
+    <string name="settings_privacy_text">Your documents, photos, scans, signatures and passwords are processed on this device. DocStudio does not upload them, and its developer cannot see them.\n\nDocStudio keeps your settings, a list of saved files and your Doc Maker draft inside the app. Temporary copies are cleaned up automatically. Uninstalling the app deletes this data.\n\nScanning and text recognition use Google ML Kit and Google Play services. Google may collect technical data about them, such as device information, performance and errors, but not your documents.\n\nNo accounts, no ads and no tracking by the developer.</string>
     <string name="settings_version">DocStudio v%1$s</string>
 
     <!-- Permissions -->
