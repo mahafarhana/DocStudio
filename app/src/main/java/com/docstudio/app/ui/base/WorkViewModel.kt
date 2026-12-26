@@ -8,10 +8,13 @@ import androidx.lifecycle.viewModelScope
 import com.docstudio.app.R
 import com.docstudio.app.data.RecentFile
 import com.docstudio.app.data.RecentFilesStore
+import com.docstudio.app.engine.PdfPasswordException
+import com.docstudio.app.engine.PdfRestrictedException
 import com.docstudio.app.storage.FileSaver
 import com.docstudio.app.storage.FileUtils
 import com.docstudio.app.storage.OutputFile
 import com.docstudio.app.storage.SavedItem
+import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -135,6 +138,8 @@ class WorkViewModel(application: Application) : AndroidViewModel(application) {
 object ErrorMessages {
     fun of(context: Context, error: Throwable): String = when (error) {
         is OutOfMemoryError -> context.getString(R.string.error_out_of_memory)
+        is PdfPasswordException, is InvalidPasswordException -> context.getString(R.string.error_pdf_locked)
+        is PdfRestrictedException -> context.getString(R.string.error_pdf_restricted)
         is SecurityException -> error.localizedMessage ?: context.getString(R.string.error_permission)
         else -> error.localizedMessage?.takeIf { it.isNotBlank() } ?: context.getString(R.string.error_generic)
     }

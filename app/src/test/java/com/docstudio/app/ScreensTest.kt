@@ -107,4 +107,27 @@ class ScreensTest {
         assertEquals(it.getString(R.string.files_no_match_title), it.findViewById<TextView>(R.id.tvEmptyTitle).text.toString())
         assertTrue(it.findViewById<View>(R.id.emptyState).visibility == View.VISIBLE)
     }
+    @Test fun everyToolOpens() = com.docstudio.app.ui.common.Tool.entries.filter { "SCANNER" !in it.name }.forEach { tool ->
+        ActivityScenario.launch<android.app.Activity>(tool.intent(context)).use { s ->
+            s.onActivity { assertFalse("$tool", it.isFinishing); assertTrue("$tool", it.findViewById<View>(R.id.toolbar).isShown) }
+        }
+    }
+    @Test fun protect_checksThePasswords() = pdfTool(com.docstudio.app.ui.tools.PdfToolMode.PROTECT) {
+        val run = it.findViewById<View>(R.id.btnRun)
+        val password = it.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilPassword)
+        val confirm = it.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilConfirm)
+        run.callOnClick(); assertEquals(it.getString(R.string.protect_empty), password.error)
+        it.findViewById<EditText>(R.id.etPassword).setText("abc"); assertEquals(null, password.error)
+        it.findViewById<EditText>(R.id.etConfirm).setText("abd")
+        run.callOnClick(); assertEquals(it.getString(R.string.protect_mismatch), confirm.error)
+    }
+    @Test fun watermark_needsTextOrNumbers() = pdfTool(com.docstudio.app.ui.tools.PdfToolMode.WATERMARK) {
+        it.findViewById<View>(R.id.btnRun).callOnClick()
+        assertEquals(it.getString(R.string.watermark_nothing),
+            it.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.tilWatermark).error)
+    }
+    private fun pdfTool(mode: com.docstudio.app.ui.tools.PdfToolMode, block: (android.app.Activity) -> Unit): Unit =
+        ActivityScenario.launch<android.app.Activity>(com.docstudio.app.ui.tools.PdfToolActivity.intent(context, mode)).use { s ->
+            s.onActivity { assertFalse("nothing chosen yet", it.findViewById<View>(R.id.btnRun).isEnabled); block(it) }
+        }
 }

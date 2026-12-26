@@ -35,6 +35,18 @@
     <string name="tool_image_scanner_sub">Scan to JPG and extract text</string>
     <string name="tool_pdf_scanner">PDF Scanner</string>
     <string name="tool_pdf_scanner_sub">Multi-page scan to PDF</string>
+    <string name="tool_edit_word">Edit Word</string>
+    <string name="tool_edit_word_sub">Change text, keep the layout</string>
+    <string name="tool_organize_pdf">Organize PDF</string>
+    <string name="tool_organize_pdf_sub">Merge, split, reorder, rotate</string>
+    <string name="tool_sign_pdf">Sign PDF</string>
+    <string name="tool_sign_pdf_sub">Draw and place your signature</string>
+    <string name="tool_compress_pdf">Compress PDF</string>
+    <string name="tool_compress_pdf_sub">Make large files smaller</string>
+    <string name="tool_protect_pdf">Protect PDF</string>
+    <string name="tool_protect_pdf_sub">Add or remove a password</string>
+    <string name="tool_watermark_pdf">Watermark</string>
+    <string name="tool_watermark_pdf_sub">Add text or page numbers</string>
 
     <!-- PDF Maker -->
     <string name="pdf_maker_empty_title">No pages yet</string>
@@ -281,4 +293,63 @@
     <string name="error_no_app_to_share">No app available to share this file</string>
     <string name="error_file_missing">This file is no longer available</string>
     <string name="error_delete">Unable to delete this file. It may have been created before a reinstall.</string>
+
+    <!-- Edit Word -->
+    <string name="edit_word_empty_title">Edit a Word file</string>
+    <string name="edit_word_empty_message">Change the words. Pictures, fonts and layout stay as they are.</string>
+    <string name="choose_word_file">Choose Word file</string>
+    <string name="edit_word_save">Save changes</string>
+    <string name="edit_word_removed">Text removed</string>
+    <string name="edit_word_no_text">This Word file has no text to edit.</string>
+    <string name="edit_word_leave_title">Leave without saving?</string>
+    <string name="edit_word_leave_message">Your changes to this file will be lost.</string>
+    <string name="action_leave">Leave</string>
+    <string name="open_word_title">Open Word file</string>
+    <string name="open_word_edit">Edit in DocStudio</string>
+    <string name="open_in_other_app">Open in another app</string>
+
+    <!-- Existing PDFs -->
+    <string name="choose_pdf">Choose PDF</string>
+    <string name="choose_pdfs">Choose PDFs</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="action_rotate_page">Rotate page</string>
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="organize_empty_title">No PDF yet</string>
+    <string name="organize_empty_message">Choose one PDF to reorder, rotate or delete its pages, or several to join them. Long-press and drag a page to move it.</string>
+    <string name="organize_add">Add PDF</string>
+    <string name="organize_split">Save every page as its own PDF</string>
+    <string name="sign_empty_title">Sign a PDF</string>
+    <string name="sign_empty_message">Draw your signature with your finger, then drag it into place.</string>
+    <string name="sign_draw">Signature</string>
+    <string name="sign_draw_title">Draw your signature</string>
+    <string name="sign_use">Use</string>
+    <string name="sign_clear">Clear</string>
+    <string name="sign_all_pages">Sign every page</string>
+    <string name="sign_first">Draw your signature first.</string>
+    <string name="sign_page_description">Page preview. Drag the signature to move it and its corner to resize it.</string>
+    <string name="sign_pad_description">Signature drawing area</string>
+    <string name="compress_desc">Shrinks the pictures inside a PDF. Text stays sharp.</string>
+    <string name="compress_note">Works best on scans and PDFs with photos. PDFs with only text are usually small already.</string>
+    <string name="compress_level">Compression</string>
+    <string name="compress_light">Best quality</string>
+    <string name="compress_smallest">Smallest file</string>
+    <string name="compress_no_gain">This PDF is already small. Compressing it would not make it smaller.</string>
+    <string name="protect_desc">Lock a PDF with a password, or remove one you know.</string>
+    <string name="protect_note">There is no way to recover a forgotten password, so keep it somewhere safe. The original file is not changed.</string>
+    <string name="protect_password">Password</string>
+    <string name="protect_confirm">Repeat password</string>
+    <string name="protect_add">Add password</string>
+    <string name="protect_remove">Remove password</string>
+    <string name="protect_is_locked">%1$s · Has a password</string>
+    <string name="protect_wrong">Wrong password</string>
+    <string name="protect_empty">Enter a password</string>
+    <string name="protect_mismatch">The passwords are not the same</string>
+    <string name="watermark_desc">Write a text such as “Confidential” across every page, number the pages, or both.</string>
+    <string name="watermark_note">The original file is not changed.</string>
+    <string name="watermark_text">Watermark text</string>
+    <string name="watermark_numbers">Add page numbers</string>
+    <string name="watermark_nothing">Enter a text or turn on page numbers</string>
+    <string name="error_pdf_locked">This PDF has a password. Remove it with Protect PDF first, then try again.</string>
+    <string name="error_pdf_restricted">The owner of this PDF does not allow changes to it.</string>
 </resources>

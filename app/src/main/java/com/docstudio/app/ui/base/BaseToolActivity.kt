@@ -16,6 +16,7 @@ import com.docstudio.app.storage.FileActions
 import com.docstudio.app.storage.FileUtils
 import com.docstudio.app.storage.SavedItem
 import com.docstudio.app.ui.common.applySystemBarInsets
+import com.docstudio.app.ui.common.openDocument
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -101,6 +102,7 @@ abstract class BaseToolActivity : AppCompatActivity() {
 
     private fun onSaved(items: List<SavedItem>, share: Boolean) {
         if (items.isEmpty()) return
+        onFilesSaved()
         if (share) {
             Toast.makeText(this, getString(R.string.saved_to, items.first().location), Toast.LENGTH_SHORT).show()
             FileActions.share(this, items.map { it.uri }, items.map { it.mime })
@@ -115,11 +117,14 @@ abstract class BaseToolActivity : AppCompatActivity() {
             .setIcon(R.drawable.ic_check)
             .setTitle(title)
             .setMessage(message)
-            .setPositiveButton(R.string.action_open) { _, _ -> FileActions.open(this, items.first().uri, items.first().mime) }
+            .setPositiveButton(R.string.action_open) { _, _ -> openDocument(items.first().uri, items.first().mime) }
             .setNeutralButton(R.string.action_share) { _, _ -> FileActions.share(this, items.map { it.uri }, items.map { it.mime }) }
             .setNegativeButton(R.string.action_done, null)
             .show()
     }
+
+    /** Called once the results are safely stored. */
+    protected open fun onFilesSaved() = Unit
 
     protected fun showError(message: String) {
         MaterialAlertDialogBuilder(this)

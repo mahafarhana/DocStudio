@@ -12,8 +12,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.RecyclerView
 import com.docstudio.app.R
 import com.docstudio.app.data.AppPrefs
 import com.docstudio.app.data.Mime
@@ -23,6 +21,7 @@ import com.docstudio.app.engine.PageSize
 import com.docstudio.app.engine.PdfBuilder
 import com.docstudio.app.engine.ScanFilter
 import com.docstudio.app.ui.common.bindScanFilters
+import com.docstudio.app.ui.common.enablePageDrag
 import com.docstudio.app.storage.FileUtils
 import com.docstudio.app.storage.OutputFile
 import com.docstudio.app.ui.base.BaseToolActivity
@@ -77,7 +76,10 @@ class PdfMakerActivity : BaseToolActivity() {
         adapter = PageAdapter(removable = true, onRemove = pages::remove)
         binding.rvPages.layoutManager = GridLayoutManager(this, 3)
         binding.rvPages.adapter = adapter
-        ItemTouchHelper(dragCallback()).attachToRecyclerView(binding.rvPages)
+        binding.rvPages.enablePageDrag(onMove = adapter::move) {
+            pages.set(adapter.currentItems())
+            binding.rvPages.post { adapter.refreshNumbers() }
+        }
 
         if (savedInstanceState == null) {
             binding.chipGroupPageSize.check(if (AppPrefs.pageSize == PageSize.LETTER) R.id.chipLetter else R.id.chipA4)
@@ -118,27 +120,6 @@ class PdfMakerActivity : BaseToolActivity() {
                 true
             }
         }.show()
-    }
-
-    private fun dragCallback() = object : ItemTouchHelper.SimpleCallback(
-        ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0
-    ) {
-        override fun onMove(
-            recyclerView: RecyclerView,
-            viewHolder: RecyclerView.ViewHolder,
-            target: RecyclerView.ViewHolder
-        ): Boolean {
-            adapter.move(viewHolder.bindingAdapterPosition, target.bindingAdapterPosition)
-            return true
-        }
-
-        override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
-
-        override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
-            super.clearView(recyclerView, viewHolder)
-            pages.set(adapter.currentItems())
-            recyclerView.post { adapter.refreshNumbers() }
-        }
     }
 
     private fun createPdf() {

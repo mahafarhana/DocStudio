@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.docstudio.app.R
 import com.docstudio.app.databinding.ItemPageBinding
-import java.util.Collections
 
 class PageAdapter(
     private val removable: Boolean,
@@ -32,7 +31,7 @@ class PageAdapter(
 
     fun move(from: Int, to: Int) {
         if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return
-        Collections.swap(items, from, to)
+        items.add(to, items.removeAt(from))
         notifyItemMoved(from, to)
     }
 

@@ -169,6 +169,32 @@ class StateTest {
         assertEquals(Intent.ACTION_SEND_MULTIPLE, it.action); assertEquals(Mime.JPG, it.type); assertEquals(2, it.clipData!!.itemCount)
     }
     @Test fun share_mixedTypesUseWildcard() = assertEquals("*/*", shared(Mime.JPG, Mime.PDF).type)
+    private class OpenContext(base: Context, val allow: (Intent) -> Boolean) : android.content.ContextWrapper(base) {
+        val tried = mutableListOf<Intent>()
+        override fun startActivity(intent: Intent) {
+            @Suppress("DEPRECATION")
+            val target = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: intent
+            tried += target
+            if (!allow(target)) throw if (target.action == Intent.ACTION_EDIT) android.content.ActivityNotFoundException() else SecurityException()
+        }
+    }
+    private fun opened(mime: String, allow: (Intent) -> Boolean = { true }): List<Intent> =
+        OpenContext(app, allow).also { FileActions.open(it, Uri.parse("content://t/1"), mime) }.tried
+    private fun canWrite(intent: Intent) = intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0
+
+    @Test fun open_wordFileIsEditable() = opened(Mime.DOCX).single().let {
+        assertEquals(Intent.ACTION_EDIT, it.action); assertEquals(Mime.DOCX, it.type)
+        assertTrue(canWrite(it)); assertTrue(it.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+    }
+    @Test fun open_pdfIsReadOnly() = opened(Mime.PDF).single().let {
+        assertEquals(Intent.ACTION_VIEW, it.action); assertFalse(canWrite(it))
+    }
+    @Test fun open_wordFileFallsBackToViewing() {
+        val viewer = opened(Mime.DOCX) { it.action == Intent.ACTION_VIEW }.last()
+        assertEquals(Intent.ACTION_VIEW, viewer.action); assertTrue(canWrite(viewer))
+        val readOnly = opened(Mime.DOCX) { !canWrite(it) }.last()
+        assertEquals(Intent.ACTION_VIEW, readOnly.action); assertFalse(canWrite(readOnly))
+    }
     @Test fun createDocument_intentAndResult() {
         val contract = CreateDocumentContract()
         val intent = contract.createIntent(app, CreateDocumentContract.Input("a.pdf", Mime.PDF))

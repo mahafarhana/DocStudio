@@ -17,12 +17,19 @@ class PdfPages(file: File) : Closeable {
 
     private val renderer: PdfRenderer = try {
         PdfRenderer(descriptor)
+    } catch (e: SecurityException) {
+        descriptor.close()
+        throw PdfPasswordException()
     } catch (e: Exception) {
         descriptor.close()
         throw e
     }
 
     val pageCount: Int get() = renderer.pageCount
+
+    /** Height of the page divided by its width. */
+    @Synchronized
+    fun aspect(index: Int): Float = renderer.openPage(index).use { it.height.toFloat() / it.width.coerceAtLeast(1) }
 
     /** scale 1.0 = 72 dpi, 2.0 = 144 dpi, 3.0 = 216 dpi. */
     @Synchronized
@@ -42,6 +49,7 @@ class PdfPages(file: File) : Closeable {
         }
     }
 
+    @Synchronized
     override fun close() {
         try {
             renderer.close()

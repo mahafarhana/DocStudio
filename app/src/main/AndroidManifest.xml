@@ -38,6 +38,32 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.tools.ConvertActivity" />
         <activity android:name=".ui.tools.ScannerActivity" />
+        <activity android:name=".ui.tools.OrganizePdfActivity" />
+        <activity android:name=".ui.tools.SignPdfActivity" />
+        <activity
+            android:name=".ui.tools.PdfToolActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- These two also appear under "Open with" in other apps. -->
+        <activity
+            android:name=".ui.tools.PdfViewerActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.tools.EditWordActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:label="@string/open_word_edit">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            </intent-filter>
+        </activity>
 
         <provider
             android:name="androidx.core.content.FileProvider"

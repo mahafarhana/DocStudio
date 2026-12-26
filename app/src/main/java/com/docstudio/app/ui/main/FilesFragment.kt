@@ -18,6 +18,7 @@ import com.docstudio.app.data.RecentFile
 import com.docstudio.app.data.RecentFilesStore
 import com.docstudio.app.databinding.FragmentFilesBinding
 import com.docstudio.app.storage.FileActions
+import com.docstudio.app.ui.common.openDocument
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -128,7 +129,7 @@ internal fun Fragment.openRecentFile(file: RecentFile) {
         val exists = withContext(Dispatchers.IO) { FileActions.exists(context, uri) }
         if (view == null) return@launch
         if (exists) {
-            FileActions.open(requireContext(), uri, file.mime)
+            requireContext().openDocument(uri, file.mime)
         } else {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.file_missing_title)

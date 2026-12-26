@@ -20,6 +20,18 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 | 12 | User friendly | Empty states with actions, progress with page counters, clear error messages, undo-safe confirmations, autosaved drafts |
 | 13 | Whole project + demo | This repository + the demo walkthrough below |
 
+### Tools for existing files
+
+| Tool | What it does | Where it lives |
+|---|---|---|
+| Edit Word | Changes the text of a .docx inside the app; pictures, fonts and layout stay | `ui/tools/EditWordActivity` + `engine/DocxEditor` |
+| Organize PDF | Merge, reorder, rotate, delete pages, or save each page as its own PDF | `ui/tools/OrganizePdfActivity` + `engine/PdfEditor.assemble` |
+| Sign PDF | Draw a signature, drag and resize it on a page or on every page | `ui/tools/SignPdfActivity` + `PdfEditor.placePicture` |
+| Compress PDF | Shrinks the pictures, text stays text | `ui/tools/PdfToolActivity` + `PdfEditor.compress` |
+| Protect PDF | Adds a password (AES-256) or removes a known one | `ui/tools/PdfToolActivity` + `PdfEditor.protect` / `removePassword` |
+| Watermark | Text in any script across every page, page numbers | `ui/tools/PdfToolActivity` + `PdfEditor.stamp` |
+| PDF viewer | Opens PDFs in the app or from other apps, zoom, password prompt | `ui/tools/PdfViewerActivity` |
+
 ## Run it
 
 1. Open the `DocStudio` folder in a recent **Android Studio** (tested with 2026.1; the project uses AGP 9.3 and Gradle 9.5).
@@ -81,7 +93,7 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 app/src/main/java/com/docstudio/app
 ├── DocStudioApp.kt            App init: prefs, theme, dynamic color, PDFBox, temp-file cleanup
 ├── data/                      AppPrefs, RecentFilesStore (StateFlow), Mime/FileKind
-├── engine/                    PdfBuilder, DocxWriter, DocxReader, PdfToWord, PdfLayoutReader,
+├── engine/                    PdfBuilder, DocxWriter, DocxReader, PdfToWord, PdfLayoutReader, PdfEditor, DocxEditor,
 │                              LayoutDocxWriter, PdfTextExtractor, PdfPages,
 │                              OcrEngine, DocScanner, TextImageRenderer, BitmapLoader
 ├── storage/                   FileSaver (MediaStore / legacy / SAF), FileActions, FileUtils
@@ -90,16 +102,19 @@ app/src/main/java/com/docstudio/app
     ├── base/                  WorkViewModel (all heavy work on Dispatchers.IO), BaseToolActivity,
     │                          SaveOptionsSheet, CreateDocumentContract
     ├── main/                  MainActivity, Home/Files/Settings fragments, adapters
-    ├── tools/                 PdfMaker, DocMaker, ImageMaker, Convert, Scanner
+    ├── tools/                 PdfMaker, DocMaker, ImageMaker, Convert, Scanner,
+    │                          EditWord, OrganizePdf, SignPdf, PdfTool, PdfViewer
     ├── permission/            PermissionActivity
     └── common/                Tool enum, view helpers
 ```
 
-Every tool produces files into `cache/work`, then hands them to the shared save flow, so saving, renaming, sharing and "recent files" behave identically across all 7 tools. Work runs in `viewModelScope`, so rotating the device mid-conversion keeps the job and progress dialog alive.
+Every tool produces files into `cache/work`, then hands them to the shared save flow, so saving, renaming, sharing and "recent files" behave identically across all 13 tools. Work runs in `viewModelScope`, so rotating the device mid-conversion keeps the job and progress dialog alive.
 
 ## Known limits (honest notes)
 
 - **PDF → Word** keeps text, icons, pictures and positions, but tables become aligned text over their drawn lines rather than Word tables, and fonts missing on the reader's device are substituted.
 - **Legacy `.doc`** (Word 97–2003 binary) is not supported for Doc → PDF; the app detects it and tells the user to re-save as `.docx`.
-- **Password-protected PDFs** cannot be opened.
+- **Password-protected PDFs** open in the viewer; remove the password with Protect PDF before using them in the other tools.
+- **Sign PDF** adds a picture of a signature, not a certificate-based digital signature.
+- **Edit Word** changes existing text; it does not add pictures, tables or formatting.
 - **OCR** uses ML Kit's Latin-script model; other scripts (e.g. Bengali, Arabic) are not recognised.
