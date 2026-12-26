@@ -26,6 +26,11 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 2. Let Gradle sync. Command line: `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`).
 3. Run on a device or emulator **with Google Play services** (required for the document scanner; OCR works offline).
 
+## Tests
+
+- **On the PC** (no device needed, about 1–2 minutes): `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`). The first run downloads about 300 MB into `.gradle/`.
+- **On a device or emulator:** `./gradlew connectedDebugAndroidTest`. This installs the app and changes its data, so avoid a phone where you use DocStudio.
+
 ## Publishing to Google Play
 
 1. **Create an upload key** (once — back it up; losing it means contacting Play support):
@@ -76,7 +81,8 @@ Kotlin + XML (ViewBinding) · Material 3 · MVVM · Coroutines · minSdk 26 / ta
 app/src/main/java/com/docstudio/app
 ├── DocStudioApp.kt            App init: prefs, theme, dynamic color, PDFBox, temp-file cleanup
 ├── data/                      AppPrefs, RecentFilesStore (StateFlow), Mime/FileKind
-├── engine/                    PdfBuilder, DocxWriter, DocxReader, PdfTextExtractor, PdfPages,
+├── engine/                    PdfBuilder, DocxWriter, DocxReader, PdfToWord, PdfLayoutReader,
+│                              LayoutDocxWriter, PdfTextExtractor, PdfPages,
 │                              OcrEngine, DocScanner, TextImageRenderer, BitmapLoader
 ├── storage/                   FileSaver (MediaStore / legacy / SAF), FileActions, FileUtils
 ├── permission/                PermissionHelper
